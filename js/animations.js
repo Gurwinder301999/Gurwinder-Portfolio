@@ -95,7 +95,7 @@
           const d = Math.sqrt(d2);
           const alpha = (1 - d / LINK_DIST) * 0.18;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(59,130,246,${alpha})`;
+          ctx.strokeStyle = `rgba(224,169,75,${alpha})`;
           ctx.lineWidth = 0.6;
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -107,7 +107,7 @@
         const glow = 0.5 + Math.sin(t * 1 + p.pulse) * 0.18;
         ctx.beginPath();
         // no shadowBlur — major GPU cost saved
-        ctx.fillStyle = `rgba(147,197,251,${glow})`;
+        ctx.fillStyle = `rgba(243,217,164,${glow})`;
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
         // remove inner dot — saves extra arc per node

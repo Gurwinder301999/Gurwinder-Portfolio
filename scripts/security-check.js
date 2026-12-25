@@ -89,7 +89,7 @@ check("the only inline block is JSON-LD",
   [...allHtml.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)]
     .every((m) => /type\s*=\s*["']application\/ld\+json["']/i.test(m[1])));
 check("no inline style blocks", !/<style[\s>]/i.test(allHtml));
-check("stylesheet is an external file", /<link[^>]+stylesheet[^>]+href="css\/styles\.css"/.test(html));
+check("stylesheet is an external file", /<link[^>]+stylesheet[^>]+href="css\/styles\.css(\?[^"]*)?"/.test(html));
 check("CSP font-src is fonts.gstatic.com only",
   /font-src 'self' https:\/\/fonts\.gstatic\.com/.test(vercel));
 check("CSP sets object-src and frame-src to none",
