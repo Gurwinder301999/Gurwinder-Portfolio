@@ -232,7 +232,7 @@
   .mobile-dock.is-hidden { transform: translateY(110px); opacity: 0; pointer-events: none; }
   .mobile-dock__btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; letter-spacing: .10em; text-transform: uppercase; white-space: nowrap; }
   .mobile-dock__btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .mobile-dock__btn--primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; box-shadow: 0 6px 16px rgba(224,169,75,.30); }
+  .mobile-dock__btn--primary { background: linear-gradient(135deg, var(--accent), #e0a94b); color: #fff; box-shadow: 0 6px 16px rgba(224,169,75,.30); }
   .mobile-dock__btn--ghost { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid rgba(255,255,255,.10); }
   .mobile-dock__btn:active { transform: scale(.98); }
 }

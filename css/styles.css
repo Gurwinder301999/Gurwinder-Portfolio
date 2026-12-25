@@ -349,7 +349,7 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
 .btn:hover svg { transform: translateX(3px); }
 
 .btn--solid {
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: linear-gradient(135deg, var(--accent), #e0a94b);
   color: #f5f9ff;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
 }
@@ -1635,7 +1635,7 @@ a, button, input, textarea, select, label, .filter {
   box-shadow: 0 0 70px rgba(0, 0, 0, 0.08);
 }
 .btn--solid {
-  background: linear-gradient(120deg, var(--accent), #2563eb 58%, #1e40af);
+  background: linear-gradient(120deg, var(--accent), #e0a94b 58%, #b7812c);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 .btn--solid:hover {
