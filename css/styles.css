@@ -2168,4 +2168,3 @@ a, button, input, textarea, select, label, .filter {
   transition: opacity 0.4s ease;
 }
 .portrait__frame.bend-ready canvas.bend-canvas { opacity: 1; }
-.portrait__frame.bend-ready > img { opacity: 0; }
