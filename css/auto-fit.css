@@ -41,3 +41,62 @@ video {
   max-width: 100%;
   height: auto;
 }
+
+/*
+ * Design polish (design-engineering review, after Emil Kowalski's emil-design-eng guidance):
+ * stronger ease-out, exact transition properties, UI timings under 300ms,
+ * and press feedback on every pressable control.
+ */
+:root {
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for UI */
+}
+
+/* Exact properties instead of "transition: all" */
+.social-link {
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.filter {
+  transition: transform 0.16s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.quotes__arrow {
+  transition: transform 0.16s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.quotes__dot {
+  transition: transform 0.16s var(--ease), background-color 0.2s var(--ease), width 0.2s var(--ease);
+}
+.form__status {
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+/* Buttons: faster, more specific transitions */
+.btn {
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+              transform 0.16s var(--ease), box-shadow 0.2s var(--ease),
+              border-color 0.2s var(--ease);
+}
+.btn svg {
+  transition: transform 0.2s var(--ease);
+}
+
+/* Press feedback: every pressable control responds to the finger or mouse */
+.btn:active,
+.filter:active,
+.social-link:active,
+.quotes__arrow:active,
+.quotes__dot:active,
+.to-top:active,
+.nav-toggle:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .filter:active,
+  .social-link:active,
+  .quotes__arrow:active,
+  .quotes__dot:active,
+  .to-top:active,
+  .nav-toggle:active {
+    transform: none;
+  }
+}
