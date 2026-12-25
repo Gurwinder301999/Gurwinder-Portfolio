@@ -17,7 +17,7 @@
   .hero::before { opacity: .55; }
   .bg-scrim {
     background:
-      radial-gradient(110% 75% at 50% 0%, rgba(59,130,246,.11), transparent 62%),
+      radial-gradient(110% 75% at 50% 0%, rgba(224,169,75,.11), transparent 62%),
       linear-gradient(180deg, rgba(5,11,21,.88) 0%, rgba(5,11,21,.60) 28%, rgba(5,11,21,.74) 64%, rgba(5,11,21,.96) 100%);
   }
   /* prevent horizontal scroll from any glow */
@@ -34,7 +34,7 @@
     transition: background .2s var(--ease), transform .15s var(--ease);
   }
   .nav-toggle:active { transform: scale(.96); }
-  .nav-toggle[aria-expanded="true"] { background: rgba(59,130,246,.16); border-color: rgba(59,130,246,.35); color: var(--accent-2); }
+  .nav-toggle[aria-expanded="true"] { background: rgba(224,169,75,.16); border-color: rgba(224,169,75,.35); color: var(--accent-2); }
   .nav {
     position: fixed; inset: var(--header-h) 0 auto 0; display: flex; flex-direction: column; gap: 2px;
     margin: 0; padding: 12px var(--m-pad) 18px;
@@ -51,7 +51,7 @@
   .nav a { padding: 14px 14px; font-size: 14px; letter-spacing: .10em; min-height: 48px; display: flex; align-items: center; border-radius: 10px; }
   .nav a::after { display: none; }
   .nav a:active { background: rgba(255,255,255,.06); }
-  .nav a.is-active { background: rgba(59,130,246,.14); color: var(--accent); }
+  .nav a.is-active { background: rgba(224,169,75,.14); color: var(--accent); }
   .header-cta { display: none; }
   body.nav-open::before { content:""; position: fixed; inset: var(--header-h) 0 0 0; z-index: 45; background: rgba(0,0,0,.32); }
 }
@@ -232,7 +232,7 @@
   .mobile-dock.is-hidden { transform: translateY(110px); opacity: 0; pointer-events: none; }
   .mobile-dock__btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; letter-spacing: .10em; text-transform: uppercase; white-space: nowrap; }
   .mobile-dock__btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .mobile-dock__btn--primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; box-shadow: 0 6px 16px rgba(59,130,246,.30); }
+  .mobile-dock__btn--primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; box-shadow: 0 6px 16px rgba(224,169,75,.30); }
   .mobile-dock__btn--ghost { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid rgba(255,255,255,.10); }
   .mobile-dock__btn:active { transform: scale(.98); }
 }

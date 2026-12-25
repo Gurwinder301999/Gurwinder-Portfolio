@@ -146,3 +146,20 @@ video {
     gap: 24px;
   }
 }
+
+/*
+ * Final pass: quieter, more honest motion and decoration.
+ * Ticker, pulsing status dots and progress shimmer were decorative loops.
+ * Eyebrow diamond removed. The labels stay for screen readers and text.
+ */
+.marquee {
+  display: none;
+}
+.portrait__node::before,
+.progress::after,
+.portrait__node {
+  animation: none !important;
+}
+.eyebrow::before {
+  display: none;
+}
