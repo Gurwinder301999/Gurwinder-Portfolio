@@ -123,3 +123,26 @@ video {
 .contact__note {
   font-size: clamp(12px, 0.2vw + 11.6px, 13px);
 }
+
+/*
+ * Expansive layout (Taste skill direction: use space, let one subject dominate).
+ * Desktop and tablet only; phones keep their own sizing.
+ */
+.section {
+  padding-block: clamp(56px, 9vw, 128px);
+}
+
+@media (min-width: 821px) {
+  .hero {
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+  .hero__title {
+    font-size: clamp(4rem, 9.4vw, 8.8rem);
+  }
+  .portrait__ring {
+    --ring: min(480px, 36vw);
+  }
+  .projects {
+    gap: 24px;
+  }
+}
