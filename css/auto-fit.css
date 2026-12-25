@@ -1,0 +1,43 @@
+/* This Website is made by GURWINDER SINGH. */
+/*
+ * Auto-fit layer: text sizes and gutters scale smoothly with the screen width
+ * instead of jumping at fixed breakpoints. Loaded last so it refines the
+ * existing rules. Minimums stay at the phone sizes and maximums at desktop sizes.
+ */
+:root {
+  --fit-gutter: clamp(16px, 4vw, 48px);
+}
+
+body {
+  font-size: clamp(14px, 0.35vw + 12.6px, 17px);
+}
+
+.container {
+  padding-inline: var(--fit-gutter);
+}
+
+.panel__title {
+  font-size: clamp(14px, 0.3vw + 12.6px, 17px);
+}
+
+.project__meta h3 {
+  font-size: clamp(13px, 0.45vw + 11.2px, 16px);
+}
+
+.project__desc {
+  font-size: clamp(12px, 0.35vw + 10.4px, 14.5px);
+}
+
+.project__cat {
+  font-size: clamp(10.5px, 0.25vw + 9.6px, 12.5px);
+}
+
+.projects {
+  padding-inline: var(--fit-gutter);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
