@@ -29,7 +29,7 @@ body {
 }
 
 .project__cat {
-  font-size: clamp(10.5px, 0.25vw + 9.6px, 12.5px);
+  font-size: clamp(11px, 0.25vw + 10px, 12.5px);
 }
 
 .projects {
@@ -99,4 +99,27 @@ video {
   .nav-toggle:active {
     transform: none;
   }
+}
+
+/*
+ * Impeccable critique fixes:
+ * solid (not gradient) headline colour, no side-stripe accent on stat cards,
+ * and a 12px floor for contact notes.
+ */
+.hero__title span {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent);
+}
+
+.stat::before {
+  display: none;
+}
+.stat {
+  box-shadow: inset 0 1px 0 var(--accent-line);
+}
+
+.contact__note {
+  font-size: clamp(12px, 0.2vw + 11.6px, 13px);
 }
