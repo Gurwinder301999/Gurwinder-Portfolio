@@ -2153,3 +2153,19 @@ a, button, input, textarea, select, label, .filter {
   .project__glare { display: none; }
   .skill-list li, .tools .tool { opacity: 1; transform: none; transition: none; }
 }
+
+/* Image bend effect (js/bend.js): WebGL canvas that curls the portrait under the mouse. */
+.portrait__frame canvas.bend-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scale(1.12);
+  filter: contrast(1.05) brightness(0.98);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.portrait__frame.bend-ready canvas.bend-canvas { opacity: 1; }
+.portrait__frame.bend-ready > img { opacity: 0; }
