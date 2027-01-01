@@ -480,7 +480,11 @@
   (() => {
     if (reduceMotion) return;
     const mq = window.matchMedia("(max-width: 820px)");
-    if (!mq.matches) return;
+    const showCards = () => $$(".project").forEach((c) => c.classList.add("is-visible"));
+    if (!mq.matches) {
+      if (mq.addEventListener) mq.addEventListener("change", (e) => { if (e.matches) showCards(); });
+      return;
+    }
 
     $$(".features .feature").forEach((el,i)=> el.style.setProperty("--i", i));
     $$(".services .service").forEach((el,i)=> el.style.setProperty("--i", i));
@@ -494,11 +498,11 @@
           e.target.classList.add("is-visible");
           io.unobserve(e.target);
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
       cards.forEach(c=> io.observe(c));
       $$(".panel").forEach((p,i)=> p.style.setProperty("--i", i%4));
     } else {
-      $$(".project").forEach(c=> c.classList.add("is-visible"));
+      showCards();
     }
 
     const tapTargets = $$(".btn, .filter, .project, .feature, .service");

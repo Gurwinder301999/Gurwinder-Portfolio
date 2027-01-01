@@ -143,8 +143,21 @@
         entry.target.classList.add("is-visible");
         obs.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
     revealables.forEach((el) => io.observe(el));
+    const sweep = () => {
+      const fold = window.innerHeight;
+      revealables.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const box = el.getBoundingClientRect();
+        if (box.top < fold && box.bottom > 0) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
+      });
+    };
+    if (document.readyState === "complete") window.setTimeout(sweep, 600);
+    else window.addEventListener("load", () => window.setTimeout(sweep, 600), { once: true });
   }
 
   const counters = $$("[data-count]");

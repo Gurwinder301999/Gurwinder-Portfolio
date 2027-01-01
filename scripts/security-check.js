@@ -319,6 +319,13 @@ check("the phone background is a still frame, not the 240-frame scrub",
   /STILL_ONLY/.test(bgJs) && /pointer: coarse/.test(bgJs));
 check("the mobile dock breakpoint matches the stylesheet",
   /\(max-width: 820px\)/.test(mobileCss) && /\(max-width: 820px\)/.test(mainJs));
+check("scroll reveals fire on any intersection, not a visible ratio",
+  /rootMargin: "0px 0px -6% 0px", threshold: 0 \}/.test(mainJs) &&
+  /threshold: 0, rootMargin/.test(animationsJs));
+check("a reveal is never left hidden after load",
+  /getBoundingClientRect/.test(mainJs) && /classList\.contains\("is-visible"\)/.test(mainJs));
+check("content stays visible without JavaScript", /@media \(scripting: none\)/.test(css));
+check("the hero glow cannot widen the page", /\.hero\s*\{[^}]*position:\s*relative/.test(css));
 
 section("resume");
 
