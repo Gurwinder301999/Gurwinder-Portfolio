@@ -176,6 +176,20 @@ check("no analytics or tag managers",
 check("no third-party script tag", !/<script[^>]+src="https?:/i.test(html));
 check("no service worker registration", !/navigator\.serviceWorker/.test(allJs));
 
+section("assets");
+
+const assetRefs = [...new Set([...allHtml.matchAll(/src="(assets\/[^"]+)"/g)].map((m) => m[1]))];
+const missingAssets = assetRefs.filter((p) => !fs.existsSync(path.join(ROOT, p)));
+check("every referenced asset exists on disk", assetRefs.length > 0 && missingAssets.length === 0,
+  missingAssets.join(", "));
+const previews = [...html.matchAll(/<img class="panel__preview"[^>]*>/g)].map((m) => m[0]);
+check("every panel preview has descriptive alt text",
+  previews.length > 0 && previews.every((tag) => {
+    const alt = (tag.match(/alt="([^"]*)"/) || [])[1] || "";
+    return alt.trim().length >= 15;
+  }),
+  previews.filter((tag) => ((tag.match(/alt="([^"]*)"/) || [])[1] || "").trim().length < 15).join(", "));
+
 section("crawlability and discovery");
 
 check("robots.txt allows public pages and points to the sitemap",

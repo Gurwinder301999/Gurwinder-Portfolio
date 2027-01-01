@@ -810,6 +810,8 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
 }
 
 .exp { display: grid; gap: 12px; margin-top: 22px; }
+.exp--cards { margin-top: 0; }
+.about__exp { margin-top: var(--gap); }
 .exp__row {
   padding: 15px 17px;
   border: 1px solid var(--line);
@@ -1386,6 +1388,19 @@ a.contact__row:hover { color: var(--accent); }
   opacity: 1;
   transform: none;
   transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+@media (min-width: 981px) {
+  .exp--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 981px) and (max-width: 1180px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1181px) {
+  .about__grid .features { flex: 1 1 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .about__grid .feature { display: flex; flex-direction: column; justify-content: center; }
 }
 
 @media (max-width: 1080px) {

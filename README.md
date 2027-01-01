@@ -244,6 +244,15 @@ type/width layer, and `css/coco-theme.css` the flat theme — it loads last, so 
 | 1001–1080 px | hero side-by-side, projects 3-up |
 | 1081 px + | full desktop grid; the container widens to 1240 px at 1440 px and 1340 px at 1800 px |
 
+The about area is three panels, not two: **About Me** and **Skills & Expertise** share the
+split, and **Experience & Education** spans the full width beneath them in three cards. That
+is deliberate — experience used to sit inside the About panel, which made the About column
+roughly 250 px taller than the Skills card and left a blank band beside the experience rows.
+The side-by-side split now only starts at 1181 px; below that the two cards stack full width,
+where two half-width cards would be too narrow for the feature text. Above 1181 px the
+feature grid takes the leftover height (`flex: 1 1 auto`) so the two cards always finish on
+the same line instead of ending in dead space.
+
 Device behaviour worth knowing before changing anything:
 
 - **Mobile dock** (Call / Email / Hire Me) appears at ≤ 820 px, hides near the footer
