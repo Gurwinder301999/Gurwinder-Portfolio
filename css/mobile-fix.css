@@ -281,7 +281,6 @@ a, button, .btn, .filter, .nav-toggle, .to-top, .mobile-dock__btn, .quotes__arro
   .hero__tools { animation: m-enter .5s var(--ease) .46s both; }
   .hero__social { animation: m-enter .5s var(--ease) .54s both; }
   .portrait { animation: m-scale .6s var(--ease) .10s both; }
-  .portrait__frame img { animation: m-img-in .7s var(--ease) .35s both; }
 
   .hero-tool { animation: m-float 3.6s ease-in-out infinite; }
   .hero-tool:nth-child(2) { animation-delay: .25s; }
@@ -320,7 +319,6 @@ a, button, .btn, .filter, .nav-toggle, .to-top, .mobile-dock__btn, .quotes__arro
 
 @keyframes m-enter { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
 @keyframes m-scale { from { opacity:0; transform: scale(.96) translateY(8px); } to { opacity:1; transform: none; } }
-@keyframes m-img-in { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1.08); } }
 @keyframes m-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
 @keyframes m-pop { 0%{transform:scale(.92)} 55%{transform:scale(1.04)} 100%{transform:scale(1)} }
 @keyframes m-fade { 0%,100%{opacity:.9} 50%{opacity:1} }
