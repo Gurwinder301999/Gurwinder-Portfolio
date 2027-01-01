@@ -250,11 +250,31 @@ body,
 .marquee,
 .mobile-dock,
 .mobile-dock__btn--ghost {
-  background: var(--flat-grey) !important;
+  background-color: var(--flat-grey) !important;
 }
 
 @media (max-width: 820px) {
-  .nav { background: var(--flat-grey) !important; }
+  .nav { background-color: var(--flat-grey) !important; }
+}
+
+.project__thumb {
+  aspect-ratio: 4 / 3 !important;
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  background-image:
+    radial-gradient(circle at 84% 52%, rgba(232, 139, 54, 0.16) 0 20%, transparent 21%),
+    radial-gradient(circle at 84% 52%, transparent 0 28%, rgba(232, 139, 54, 0.22) 28.5% 29.5%, transparent 30%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 16px 16px;
+}
+
+.project__word {
+  position: relative;
+  left: auto;
+  top: auto;
+  right: auto;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
 }
 
 .bg-scrim {
