@@ -65,8 +65,8 @@ SUMMARY = (
     "IT Support Engineer based in Janakpuri East, New Delhi, with 3 years of hands-on experience in "
     "desktop support, network administration, VoIP deployment, and Windows and Linux system "
     "administration. Currently keeps end users and infrastructure at Cromptech Integrated Solutions "
-    "provisioned, documented, and online. Work spans 14 documented projects, 60+ VoIP endpoints "
-    "provisioned, and 99.9% telecom uptime kept."
+    "provisioned, documented, and online. CCNA certified in 2025 through PyNet Labs; work spans "
+    "14 documented projects, 60+ VoIP endpoints provisioned, and 99.9% telecom uptime kept."
 )
 
 HIGHLIGHTS = (
@@ -199,15 +199,26 @@ PROJECTS = [
     ),
 ]
 
-EDUCATION = {
-    "title": "BCA with AI Engineering — 80%",
-    "org": "Punjabi University, Patiala",
-    "meta": "2020 — 2024",
-    "points": [
-        "Bachelor of Computer Applications with a specialisation in AI Engineering, supported by a "
-        "self-built home lab for LAN / WAN, firewall, and self-hosted VoIP experiments.",
-    ],
-}
+EDUCATION = [
+    {
+        "title": "CCNA — Cisco Certified Network Associate",
+        "org": "PyNet Labs",
+        "meta": "2025",
+        "points": [
+            "Routing and switching, subnetting and VLAN design, OSPF, access control lists, NAT and "
+            "device hardening, practised on Cisco labs.",
+        ],
+    },
+    {
+        "title": "BCA with AI Engineering — 80%",
+        "org": "Punjabi University, Patiala",
+        "meta": "2020 — 2024",
+        "points": [
+            "Bachelor of Computer Applications with a specialisation in AI Engineering, supported by a "
+            "self-built home lab for LAN / WAN, firewall, and self-hosted VoIP experiments.",
+        ],
+    },
+]
 
 body = ParagraphStyle(
     "body", fontName="Body", fontSize=9.1, leading=13.6, color=INK, alignment=TA_JUSTIFY
@@ -526,28 +537,31 @@ def build(out_path):
         if i != len(PROJECTS) - 1:
             story.append(Spacer(1, 7.5))
 
-    story.append(SectionHeading("Education", content_w))
-    edu = EDUCATION
-    story.append(Paragraph(edu["title"], entry_title))
-    edu_meta = Table(
-        [[Paragraph(edu["org"], small), Paragraph(edu["meta"], entry_meta)]],
-        colWidths=[content_w * 0.65, content_w * 0.35],
-    )
-    edu_meta.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ]
+    story.append(SectionHeading("Education & Certifications", content_w))
+    for i, edu in enumerate(EDUCATION):
+        block = [Paragraph(edu["title"], entry_title)]
+        edu_meta = Table(
+            [[Paragraph(edu["org"], small), Paragraph(edu["meta"], entry_meta)]],
+            colWidths=[content_w * 0.65, content_w * 0.35],
         )
-    )
-    story.append(edu_meta)
-    for p in edu["points"]:
-        story.append(Paragraph(p, bullet, bulletText="•"))
+        edu_meta.setStyle(
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                ]
+            )
+        )
+        block.append(edu_meta)
+        for p in edu["points"]:
+            block.append(Paragraph(p, bullet, bulletText="•"))
+        story.append(KeepTogether(block))
+        if i != len(EDUCATION) - 1:
+            story.append(Spacer(1, 6))
 
     story.append(Spacer(1, 16))
     story.append(PortfolioCard(content_w))
