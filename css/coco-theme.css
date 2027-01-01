@@ -23,6 +23,22 @@ body {
   color: var(--coco-white);
 }
 
+/* Section title preview pictures */
+.panel__preview {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 120px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(232, 139, 54, 0.08);
+}
+
+@media (max-width: 560px) {
+  .panel__preview { width: 84px; height: 54px; border-radius: 9px; }
+}
+
 /* Header */
 .site-header {
   background: rgba(32, 33, 36, 0.9) !important;
