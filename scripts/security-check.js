@@ -190,6 +190,33 @@ check("every panel preview has descriptive alt text",
   }),
   previews.filter((tag) => ((tag.match(/alt="([^"]*)"/) || [])[1] || "").trim().length < 15).join(", "));
 
+section("icons");
+
+const pngInfo = (file) => {
+  const buf = fs.readFileSync(path.join(ROOT, file));
+  if (buf.slice(1, 4).toString() !== "PNG") return null;
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), colorType: buf[25] };
+};
+const large = pngInfo("assets/favicon.png");
+check("the installable icon is 512 px", large && large.w === 512 && large.h === 512);
+check("the apple touch icon is fully opaque", (() => {
+  const i = pngInfo("assets/apple-touch-icon.png"); return i && i.colorType === 2;
+})());
+check("favicon.ico carries more than one frame, including 16 and 32 px", (() => {
+  const buf = fs.readFileSync(path.join(ROOT, "assets/favicon.ico"));
+  const count = buf.readUInt16LE(4);
+  const sizes = [];
+  for (let i = 0; i < count; i++) sizes.push(buf[6 + i * 16]);
+  return count >= 3 && sizes.includes(16) && sizes.includes(32);
+})());
+const iconVersions = Object.values(pages).map((body) =>
+  ["assets/favicon-32.png", "assets/favicon.ico", "assets/apple-touch-icon.png"]
+    .map((f) => (body.match(new RegExp(f.replace(/\./g, "\\.") + "\\?v=(\\d+)")) || [])[1])
+    .join(","));
+check("every page links the same icon set at the same version",
+  iconVersions.length === 3 && new Set(iconVersions).size === 1 && !iconVersions[0].includes("undefined"),
+  iconVersions.join(" | "));
+
 section("crawlability and discovery");
 
 check("robots.txt allows public pages and points to the sitemap",
@@ -245,8 +272,8 @@ check("all published HTML documents have titles and no noindex directive",
   Object.values(pages).every((body) => /<title>[^<]+<\/title>/i.test(body) &&
     !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(body)));
 check("all HTML pages use the custom favicon and touch icon",
-  Object.values(pages).every((body) => /href="assets\/favicon-32\.png"/.test(body) &&
-    /href="assets\/apple-touch-icon\.png"/.test(body)));
+  Object.values(pages).every((body) => /href="assets\/favicon-32\.png(\?[^"]*)?"/.test(body) &&
+    /href="assets\/apple-touch-icon\.png(\?[^"]*)?"/.test(body)));
 const faviconPng = fs.readFileSync(path.join(ROOT, "assets", "favicon-32.png"));
 const touchPng = fs.readFileSync(path.join(ROOT, "assets", "apple-touch-icon.png"));
 const faviconIco = fs.readFileSync(path.join(ROOT, "assets", "favicon.ico"));
