@@ -860,6 +860,7 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
 .tool__badge--poe { background: #0e7490; color: #e6fbff; }
 .tool__badge--f2b { background: #3f3d56; color: #d8e6ff; }
 .tool__badge--cdp { background: linear-gradient(135deg, #6f4ff2, #b07bff); color: #f7f2ff; }
+.tool__badge--ios { background: linear-gradient(135deg, #0ea5a3, #0b6fb0); color: #eaffff; }
 
 .filters {
   display: flex;
