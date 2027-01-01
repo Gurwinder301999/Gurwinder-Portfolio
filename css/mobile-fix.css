@@ -112,6 +112,8 @@ a, button, .btn, .filter, .nav-toggle, .to-top, .mobile-dock__btn, .quotes__arro
   .section { padding-block: 10px; }
   .section + .section { padding-top: 6px; }
   .split { gap: var(--m-gap); }
+  .about__exp { margin-top: var(--m-gap); }
+  .exp.exp--cards { margin-top: 0; }
 }
 @media (max-width: 360px) {
   .container { padding-inline: 14px; }
