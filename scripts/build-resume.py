@@ -86,6 +86,11 @@ SKILLS = [
         "PoE switches, IP CCTV & enterprise Wi-Fi · Access control · CDP / LLDP discovery",
     ),
     (
+        "Cisco Networking (CCNA)",
+        "Routing & switching · Subnetting and VLSM · VLANs and inter-VLAN routing · OSPF and static "
+        "routes · ACLs and NAT · Device hardening · Cisco IOS and Packet Tracer labs",
+    ),
+    (
         "Telephony & VoIP",
         "Asterisk IP-PBX · PJSIP · SIP / RTP · IP desk phones & SIP endpoints · Extension "
         "provisioning · Dial plans · Fail2ban SIP protection",
