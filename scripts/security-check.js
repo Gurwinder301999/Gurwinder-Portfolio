@@ -71,8 +71,8 @@ check("the only inline block is JSON-LD",
     .every((m) => /type\s*=\s*["']application\/ld\+json["']/i.test(m[1])));
 check("no inline style blocks", !/<style[\s>]/i.test(allHtml));
 check("stylesheet is an external file", /<link[^>]+stylesheet[^>]+href="css\/styles\.css(\?[^"]*)?"/.test(html));
-check("CSP font-src is fonts.gstatic.com only",
-  /font-src 'self' https:\/\/fonts\.gstatic\.com/.test(vercel));
+check("CSP no longer allows a font CDN",
+  /font-src 'self';/.test(vercel) && !/fonts\.(googleapis|gstatic)\.com/.test(vercel));
 check("CSP sets object-src and frame-src to none",
   /object-src 'none'/.test(vercel) && /frame-src 'none'/.test(vercel));
 check("CSP sets frame-ancestors none (clickjacking)", /frame-ancestors 'none'/.test(vercel));
@@ -163,8 +163,6 @@ const hosts = [...new Set(external.map((u) => {
   try { return new URL(u).host; } catch { return u; }
 }))];
 const allowed = new Set([
-  "fonts.googleapis.com",
-  "fonts.gstatic.com",
   "gurwinder-portfolio.vercel.app",
   "www.linkedin.com",
 ]);
@@ -256,6 +254,27 @@ check("phrase rotation pauses while the document is hidden",
   /clearTimeout\(holdTimer\)/.test(animationsJs));
 check("hero phrase transition uses opacity and transform only",
   /transition: opacity 240ms var\(--ease\), transform 240ms var\(--ease\)/.test(css));
+
+section("web fonts");
+
+const fontFaces = [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map((m) => m[0]);
+check("the page has no Google font request",
+  !/fonts\.(googleapis|gstatic)\.com/.test(html) &&
+  !/fonts\.(googleapis|gstatic)\.com/.test(pages["privacy.html"]) &&
+  !/fonts\.(googleapis|gstatic)\.com/.test(pages["terms.html"]));
+check("styles.css declares the five local faces", fontFaces.length === 5,
+  "found " + fontFaces.length);
+check("every face points at a file that exists and is woff2", fontFaces.every((face) => {
+  const m = face.match(/url\("([^"]+)"\)/);
+  if (!m) return false;
+  const rel = path.join("css", m[1]);
+  return m[1].endsWith(".woff2") && fs.existsSync(path.join(ROOT, rel));
+}));
+check("every declared face swaps rather than blocking text",
+  fontFaces.every((face) => /font-display:\s*swap/.test(face)));
+check("the display face is preloaded for the hero",
+  /<link rel="preload" as="font"[^>]+anton-400\.woff2[^>]*crossorigin/.test(html));
+check("fonts are cached immutably", /\/assets\/fonts\/\(\.\*\)/.test(vercel));
 
 section("responsive and touch");
 

@@ -11,6 +11,11 @@
   const bar    = $("#progress");
   const nav    = $("#primary-nav");
   const toggle = $("#nav-toggle");
+  // iOS only paints :active states once it has seen a touch listener; the tap
+  // highlight was removed in CSS, so register one (passive, does nothing).
+  if ("ontouchstart" in window) {
+    document.addEventListener("touchstart", () => {}, { passive: true });
+  }
   const narrowMq = typeof window.matchMedia === "function"
     ? window.matchMedia("(max-width: 820px)")
     : null;
@@ -520,11 +525,23 @@
     const mq = window.matchMedia("(max-width: 820px)");
     const footer = $(".site-footer");
     let ticking = false;
+    let typing = false;
     function updateDock() {
       ticking = false;
       const nearFooter = footer && (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80);
       const navOpen = nav && nav.classList.contains("is-open");
-      dock.classList.toggle("is-hidden", nearFooter || navOpen);
+      dock.classList.toggle("is-hidden", typing || nearFooter || navOpen);
+    }
+
+    // The on-screen keyboard covers the dock, so get out of the way while typing.
+    const form = $("#contact-form");
+    if (form) {
+      form.addEventListener("focusin", () => { typing = true; updateDock(); });
+      form.addEventListener("focusout", () => {
+        window.setTimeout(() => {
+          if (!form.contains(document.activeElement)) { typing = false; updateDock(); }
+        }, 80);
+      });
     }
     window.addEventListener("scroll", () => {
       if (!mq.matches) return;
