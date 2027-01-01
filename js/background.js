@@ -93,7 +93,7 @@
 
   function paintLoader() {
     const pct = Math.min(100, Math.round((loadedCount / totalWanted) * 100));
-    if (fill) fill.style.width = pct + "%";
+    if (fill) fill.style.transform = "scaleX(" + (pct / 100) + ")";
     if (label) label.textContent = "Loading " + pct + "%";
   }
 

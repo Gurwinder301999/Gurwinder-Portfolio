@@ -271,10 +271,13 @@
     targets.forEach(el => el.classList.add("spotlight"));
     // use single delegated handler with rAF
     let pending = null;
+    let rafPending = false;
     document.addEventListener("pointermove", (e) => {
       pending = e;
-      if (pending._raf) return;
-      pending._raf = requestAnimationFrame(() => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
         const ev = pending;
         pending = null;
         // find spotlight ancestor quickly
@@ -319,27 +322,32 @@
         if (thumb) thumb.appendChild(g);
         else card.appendChild(g);
       }
-      let rafId = 0, mx = 50, my = 50;
+      let rafId = 0, mx = 50, my = 50, cx = 50, cy = 50;
       function apply() {
         rafId = 0;
+        cx += (mx - cx) * 0.22;
+        cy += (my - cy) * 0.22;
+        const settled = Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1;
+        if (settled) { cx = mx; cy = my; }
         const max = lowEnd ? 4 : 6;
-        const rotY = (mx - 50) / 50 * max;
-        const rotX = -(my - 50) / 50 * max;
+        const rotY = (cx - 50) / 50 * max;
+        const rotX = -(cy - 50) / 50 * max;
         card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(0)`;
-        card.style.setProperty("--mx", mx + "%");
-        card.style.setProperty("--my", my + "%");
+        card.style.setProperty("--mx", cx + "%");
+        card.style.setProperty("--my", cy + "%");
+        if (!settled) rafId = requestAnimationFrame(apply);
       }
+      function kick() { if (!rafId) rafId = requestAnimationFrame(apply); }
       card.addEventListener("pointermove", (e) => {
         if (!visibleSet.has(card)) return;
         const r = card.getBoundingClientRect();
         mx = ((e.clientX - r.left) / r.width) * 100;
         my = ((e.clientY - r.top) / r.height) * 100;
-        if (!rafId) rafId = requestAnimationFrame(apply);
+        kick();
       });
       card.addEventListener("pointerleave", () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = 0;
-        card.style.transform = "";
+        mx = 50; my = 50;
+        kick();
       });
     });
   })();
@@ -479,12 +487,6 @@
     tools.forEach((el, i) => {
       el.style.animation = `hero-tool-float ${3.4 + (i % 3) * 0.3}s ease-in-out ${i * 0.18}s infinite`;
     });
-    if (!$("#anim-float-kf")) {
-      const s = document.createElement("style");
-      s.id = "anim-float-kf";
-      s.textContent = "@keyframes hero-tool-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}";
-      document.head.appendChild(s);
-    }
   })();
 
   /* 9) PORTFOLIO FILTERS — removed heavy setTimeout stacking */

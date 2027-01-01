@@ -187,9 +187,12 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
 .loader__bar span {
   display: block;
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  transition: width 0.25s linear;
+  transition: transform 0.25s linear;
 }
 .loader__label { font-variant-numeric: tabular-nums; }
 
@@ -502,13 +505,15 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   color: var(--accent);
 }
 
-/* Clip-path wipe on the two headline lines, staggered through --i. */
+/* Staggered headline entrance, staggered through --i. */
 .hero__title > * {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.9s var(--ease);
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+  transition: opacity 0.7s var(--ease), transform 0.8s var(--ease);
 }
 .hero__title.is-visible > * {
-  clip-path: inset(0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
   transition-delay: calc(var(--i, 0) * 140ms);
 }
 
@@ -559,7 +564,8 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   font-weight: 600;
   color: var(--text-2);
   background: rgba(255, 255, 255, 0.03);
-  transition: all 0.3s var(--ease);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease),
+              border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .social-link svg { width: 16px; height: 16px; }
 .social-link:hover {
@@ -871,7 +877,8 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   text-transform: uppercase;
   color: var(--text-2);
   background: rgba(255, 255, 255, 0.02);
-  transition: all 0.3s var(--ease);
+  transition: transform 0.16s var(--ease), color 0.2s var(--ease),
+              border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .filter:hover { color: var(--text); border-color: var(--line-strong); }
 .filter.is-active {
@@ -1140,7 +1147,8 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   border-radius: 50%;
   color: var(--text-2);
   background: rgba(255, 255, 255, 0.03);
-  transition: all 0.3s var(--ease);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease),
+              border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .quotes__arrow svg { width: 16px; height: 16px; }
 .quotes__arrow:hover {
@@ -1154,7 +1162,8 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   height: 7px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
-  transition: all 0.3s var(--ease);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease),
+              width 0.25s var(--ease);
 }
 .quotes__dot.is-active {
   width: 22px;
@@ -1271,7 +1280,8 @@ a.contact__row:hover { color: var(--accent); }
   padding: 0;
   max-height: 0;
   overflow: hidden;
-  transition: all 0.35s var(--ease);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+              max-height 0.35s var(--ease), padding 0.35s var(--ease);
 }
 .form__status.is-on { padding: 12px 14px; max-height: 120px; }
 .form__status--ok {
@@ -1960,7 +1970,7 @@ a, button, input, textarea, select, label, .filter {
 /* --- 3D tilt for project cards — will-change only on hover to save memory --- */
 .project.tilt {
   transform-style: preserve-3d;
-  transition: transform 0.18s ease-out, border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .project.tilt:hover { will-change: transform; }
 .project.tilt .project__thumb { transform: translateZ(18px); }
