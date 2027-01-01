@@ -61,19 +61,17 @@ CONTACT = (
 )
 SITE = "gurwinder-portfolio.vercel.app"
 
-PHOTO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "resume-portrait.jpg")
-
 SUMMARY = (
     "IT Support Engineer based in Janakpuri East, New Delhi, with 3 years of hands-on experience in "
     "desktop support, network administration, VoIP deployment, and Windows and Linux system "
     "administration. Currently keeps end users and infrastructure at Cromptech Integrated Solutions "
     "provisioned, documented, and online. Completed CCNA training at PyNet Labs in 2025; work "
-    "spans 14 documented projects, 60+ VoIP endpoints provisioned, and 99.9% telecom uptime kept."
+    "spans 14 documented projects, 60+ VoIP endpoints provisioned, and 99.9% telecom uptime sustained."
 )
 
 HIGHLIGHTS = (
     "3 years hands-on  ·  60+ VoIP endpoints provisioned  ·  14 projects documented  ·  "
-    "99.9% telecom uptime kept"
+    "99.9% telecom uptime sustained"
 )
 
 SKILLS = [
@@ -127,16 +125,16 @@ PROJECTS = [
         "and hardened server security: firewall ACLs, Fail2ban SIP protection, and access controls.",
     ),
     (
-        "Aries Fashion, Gurgaon — CP Plus NVR, Common Server & 20+ IP Phones",
+        "Aries Fashion — CP Plus NVR, Common Server & 20+ IP Phones",
         "Security, CCTV & VoIP · Gurgaon",
-        "Configured a CP Plus NVR with 20+ IP cameras, full common server setup, and 20+ IP phones on "
+        "Configured a CP Plus NVR with 20+ IP cameras, a full common server setup, and 20+ IP phones on "
         "static IPs for reliable segmentation, recording, and uninterrupted voice communication.",
     ),
     (
         "Dalmia Bros. — 30+ Endpoint VoIP Rollout",
         "VoIP & Telephony · Jul 2026 — Present",
-        "Ran the rollout end to end, from structured cabling and hardware install through server "
-        "configuration to 30+ live IP phones, every extension provisioned, tested, and handed over.",
+        "Ran the rollout end to end, from structured cabling and hardware installation through server "
+        "configuration to 30+ live IP phones, with every extension provisioned, tested, and handed over.",
     ),
     (
         "TDI Bhikaji Cama Place — IP Telephony & SIP Provisioning",
@@ -147,7 +145,7 @@ PROJECTS = [
     (
         "Chhattisgarh Bhawan — CCTV, Wi-Fi & Access Control",
         "Security & CCTV · Jan — Jun 2026",
-        "Delivered a building-wide build in one coordinated project: IP CCTV, a secure segmented data "
+        "Delivered a building-wide deployment in one coordinated project: IP CCTV, a secure segmented data "
         "network, enterprise Wi-Fi, and biometric access control, commissioned and handed over.",
     ),
     (
@@ -160,7 +158,7 @@ PROJECTS = [
         "Linux Hardening Baseline — Rocky & CentOS",
         "Security · 2025 — Ongoing",
         "Wrote a repeatable hardening script that applies the same documented controls to every Rocky "
-        "and CentOS host and prints exactly what it changed, so state is verified rather than assumed.",
+        "and CentOS host, and prints exactly what it changed, so state is verified rather than assumed.",
     ),
     (
         "Network Topology Mapper — Live Discovery & Diagrams",
@@ -207,17 +205,17 @@ PROJECTS = [
 ]
 
 SERVICES = [
-    ("IT Support & Desktop Support", "Desktops, laptops, printers and peripherals, resolved fast."),
-    ("Network Setup & Administration", "LAN / WAN, DHCP, DNS, VLANs and enterprise Wi-Fi."),
-    ("VoIP / IP-PBX Deployment", "Asterisk servers, SIP endpoints and dial plans."),
-    ("Windows & Linux Server Admin", "Active Directory, hardening and log monitoring."),
-    ("IP CCTV & Access Control", "Cameras, PoE switching and biometric access control."),
-    ("Ticketing, SLAs & Documentation", "Asset records, maintenance schedules and remote support."),
+    ("IT Support & Desktop Support", "Desktops, laptops, printers, and peripherals, resolved fast."),
+    ("Network Setup & Administration", "LAN / WAN, DHCP, DNS, VLANs, and enterprise Wi-Fi."),
+    ("VoIP / IP-PBX Deployment", "Asterisk servers, SIP endpoints, and dial plans."),
+    ("Windows & Linux Server Admin", "Active Directory, hardening, and log monitoring."),
+    ("IP CCTV & Access Control", "Cameras, PoE switching, and biometric access control."),
+    ("Ticketing, SLAs & Documentation", "Asset records, maintenance schedules, and remote support."),
 ]
 
 HOW_IT_WORKS = {
     2: (
-        "VoIP call flow — SIP, RTP and the dial plan",
+        "VoIP call flow — SIP, RTP, and the dial plan",
         "An IP desk phone is a small computer: when a call starts it sends a SIP message to the call "
         "server, which decides whether the number is an internal extension, a department ring group or "
         "an outside line, then routes the call and tells both phones where to send their audio.",
@@ -243,7 +241,7 @@ HOW_IT_WORKS = {
     6: (
         "Idempotence makes hardening safe to re-run",
         "A hardening script that has already run changes nothing on its second pass, so it can be "
-        "applied to a new host, re-applied during patching and scheduled as an audit. CIS benchmarks "
+        "applied to a new host, re-applied during patching, and scheduled as an audit. CIS benchmarks "
         "are the reference because they are published consensus rather than personal preference.",
     ),
     7: (
@@ -261,8 +259,9 @@ HOW_IT_WORKS = {
     9: (
         "The three numbers that decide intelligibility",
         "Every finished call leaves a call detail record, written whether it succeeded or failed. "
-        "Packet loss, jitter and latency decide whether a call is intelligible, and because codecs "
-        "conceal small amounts of all three, a call often sounds acceptable on alarming numbers.",
+        "Packet loss, jitter, and latency decide whether a call is intelligible, and because codecs "
+        "conceal small amounts of all three, a call often sounds acceptable even when the numbers are "
+        "alarming.",
     ),
     10: (
         "Triage that escalates instead of guessing",
@@ -285,7 +284,7 @@ HOW_IT_WORKS = {
     13: (
         "An inventory that is found again",
         "A device record is worth keeping only if it answers the support question that actually "
-        "arrives: hostname, model, serial, assigned user, subnet and warranty end date. Remaining "
+        "arrives: hostname, model, serial, assigned user, subnet, and warranty end date. Remaining "
         "coverage is calculated at read time, so the dashboard shows what is true today.",
     ),
 }
@@ -296,12 +295,12 @@ EDUCATION = [
         "org": "PyNet Labs",
         "meta": "2025",
         "points": [
-            "Routing and switching, subnetting and VLAN design, OSPF, access control lists, NAT and "
+            "Routing and switching, subnetting and VLAN design, OSPF, access control lists, NAT, and "
             "device hardening, practised on Cisco lab topologies.",
         ],
     },
     {
-        "title": "BCA with AI Engineering — 80%",
+        "title": "BCA, AI Engineering — 80%",
         "org": "Punjabi University, Patiala",
         "meta": "2020 — 2024",
         "points": [
@@ -312,14 +311,14 @@ EDUCATION = [
 ]
 
 body = ParagraphStyle(
-    "body", fontName="Body", fontSize=8.9, leading=13.2, color=INK, alignment=TA_JUSTIFY
+    "body", fontName="Body", fontSize=9.1, leading=13.5, color=INK, alignment=TA_JUSTIFY
 )
 small = ParagraphStyle("small", fontName="Body", fontSize=8.5, leading=12.6, color=MUTED)
 skill_label = ParagraphStyle(
     "skill_label", fontName="Body-Bold", fontSize=8.6, leading=12.8, color=CHARCOAL
 )
 skill_value = ParagraphStyle(
-    "skill_value", fontName="Body", fontSize=8.6, leading=12.8, color=INK
+    "skill_value", fontName="Body", fontSize=8.7, leading=13.0, color=INK
 )
 entry_title = ParagraphStyle(
     "entry_title", fontName="Body-Bold", fontSize=9.0, leading=12.6, color=CHARCOAL
@@ -333,8 +332,8 @@ detail_label = ParagraphStyle(
 detail_body = ParagraphStyle(
     "detail_body",
     fontName="Body",
-    fontSize=8.1,
-    leading=11.6,
+    fontSize=8.2,
+    leading=11.9,
     color=MUTED,
     alignment=TA_JUSTIFY,
     spaceBefore=1,
@@ -342,8 +341,8 @@ detail_body = ParagraphStyle(
 bullet = ParagraphStyle(
     "bullet",
     parent=body,
-    fontSize=8.6,
-    leading=12.4,
+    fontSize=8.8,
+    leading=12.7,
     leftIndent=9,
     bulletIndent=0,
     spaceAfter=1.6,
@@ -365,7 +364,7 @@ def draw_tracked(c, x, y, text, font, size, tracking):
 class SectionHeading(Flowable):
     """Caramel eyebrow text over a hairline rule, matching the site's section labels."""
 
-    def __init__(self, text, width, space_before=9.5):
+    def __init__(self, text, width, space_before=11):
         Flowable.__init__(self)
         self.text = text
         self.width = width
@@ -435,7 +434,7 @@ class PortfolioCard(Flowable):
         c.drawString(
             text_x,
             self.HEIGHT - 50,
-            "14 documented projects  ·  VoIP, CCTV, networking and automation write-ups",
+            "14 documented projects  ·  VoIP, CCTV, networking, and automation write-ups",
         )
         c.drawString(
             text_x,
@@ -478,7 +477,7 @@ def footer(c, doc):
     c.restoreState()
 
 def header_first(c, doc):
-    band = 34 * mm
+    band = 31 * mm
     c.saveState()
     c.setFillColor(CHARCOAL)
     c.rect(0, PAGE_H - band, PAGE_W, band, stroke=0, fill=1)
@@ -486,39 +485,18 @@ def header_first(c, doc):
     c.rect(0, PAGE_H - band, PAGE_W, 2.2, stroke=0, fill=1)
 
     c.setFillColor(HexColor("#FFFFFF"))
-    draw_tracked(c, SIDE, PAGE_H - 15.5 * mm, NAME, "Body-Bold", 21, 2.6)
+    draw_tracked(c, SIDE, PAGE_H - 13.6 * mm, NAME, "Body-Bold", 23, 2.8)
 
     c.setFillColor(CARAMEL)
-    draw_tracked(c, SIDE, PAGE_H - 22.6 * mm, ROLE.upper(), "Body-Bold", 9.6, 0.9)
-
-    photo_d = 24 * mm
-    photo_cx = PAGE_W - SIDE - photo_d / 2 - 1
-    photo_cy = PAGE_H - band / 2
-    text_w = PAGE_W - 2 * SIDE - photo_d - 8 * mm
-    if os.path.exists(PHOTO):
-        c.saveState()
-        clip = c.beginPath()
-        clip.circle(photo_cx, photo_cy, photo_d / 2)
-        c.clipPath(clip, stroke=0, fill=0)
-        c.drawImage(
-            PHOTO,
-            photo_cx - photo_d / 2,
-            photo_cy - photo_d / 2,
-            width=photo_d,
-            height=photo_d,
-            mask=None,
-        )
-        c.restoreState()
-        c.setStrokeColor(CARAMEL)
-        c.setLineWidth(1.6)
-        c.circle(photo_cx, photo_cy, photo_d / 2 + 2, stroke=1, fill=0)
+    draw_tracked(c, SIDE, PAGE_H - 20 * mm, ROLE.upper(), "Body-Bold", 9.6, 0.9)
 
     c.setFillColor(HexColor("#C4C7CC"))
-    size = 7.8
+    text_w = PAGE_W - 2 * SIDE
+    size = 8.4
     while size > 5.2 and pdfmetrics.stringWidth(CONTACT, "Body", size) > text_w:
         size -= 0.15
     c.setFont("Body", size)
-    c.drawString(SIDE, PAGE_H - 28.6 * mm, CONTACT)
+    c.drawString(SIDE, PAGE_H - 26.4 * mm, CONTACT)
     c.restoreState()
 
 def header_rest(c, doc):
@@ -531,7 +509,7 @@ def header_rest(c, doc):
     draw_tracked(c, SIDE, PAGE_H - 8.4 * mm, NAME, "Body-Bold", 9.5, 1.6)
     c.setFillColor(HexColor("#A9ADB3"))
     c.setFont("Body", 7.6)
-    c.drawRightString(PAGE_W - SIDE, PAGE_H - 8.4 * mm, SITE)
+    c.drawRightString(PAGE_W - SIDE, PAGE_H - 8.4 * mm, ROLE)
     c.restoreState()
 
 def on_first(c, doc):
@@ -546,7 +524,7 @@ def entry(title, meta, points, width, desc=None):
     """Bold title on the left, caramel meta on the right, then optional bullets."""
     t = Paragraph(title, entry_title)
     m = Paragraph(meta, entry_meta)
-    table = Table([[t, m]], colWidths=[width * 0.61, width * 0.39])
+    table = Table([[t, m]], colWidths=[width * 0.67, width * 0.33])
     table.setStyle(
         TableStyle(
             [
@@ -582,7 +560,7 @@ def build(out_path):
         creator="Gurwinder Portfolio",
     )
     first_frame = Frame(
-        SIDE, 16 * mm, content_w, PAGE_H - 34 * mm - 16 * mm, id="first",
+        SIDE, 16 * mm, content_w, PAGE_H - 31 * mm - 16 * mm, id="first",
         leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0,
     )
     rest_frame = Frame(
@@ -694,13 +672,12 @@ def build(out_path):
         return head, detail
 
     first_head, first_detail = project_parts(0, *PROJECTS[0])
-    story.append(
-        KeepTogether([SectionHeading("Projects", content_w)] + first_head + first_detail)
-    )
+    story.append(KeepTogether([SectionHeading("Projects", content_w)] + first_head))
+    story.extend(first_detail)
 
     for index, (title, meta, desc) in enumerate(PROJECTS[1:], start=1):
         head, detail = project_parts(index, title, meta, desc)
-        story.append(Spacer(1, 5.5))
+        story.append(Spacer(1, 10))
         story.append(KeepTogether(head))
         story.extend(detail)
 
