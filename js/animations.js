@@ -472,7 +472,6 @@
           s.textContent = "*{animation:none!important;transition:none!important} #network-canvas,.cursor-aura{display:none!important}";
           document.head.appendChild(s);
         } else if (!on && s) s.remove();
-        console.log("Reduced motion:", on ? "forced" : "auto");
       }
     });
   })();
