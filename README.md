@@ -168,9 +168,12 @@ python3 -m venv /tmp/pdfenv
 /tmp/pdfenv/bin/python scripts/build-resume.py
 ```
 
-- Two A4 pages: charcoal name band, caramel section rules, live-portfolio card with a QR
-  code on the closing page. The QR and the footer URL both use
+- Three A4 pages: charcoal name band, caramel section rules, and a live-portfolio card with
+  a QR code on the closing page. The QR and the footer URL both use
   `gurwinder-portfolio.vercel.app`, so they must match the live site.
+- Sections follow the site: summary and headline numbers, technical skills, professional
+  experience, services, all 14 projects (each with the same "How it works" note the site
+  shows), education and training, then the portfolio card.
 - `DejaVu Sans` is used when the system has it; otherwise the build falls back to Helvetica.
 - When the site changes — experience, a new project, the skills list — update the matching
   constants at the top of `scripts/build-resume.py` in the same commit and rebuild.
