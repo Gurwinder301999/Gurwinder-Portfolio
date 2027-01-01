@@ -158,29 +158,22 @@ dependency-free:
 
 ### The resume PDF is generated — do not hand-edit it
 
-`assets/Gurwinder-Singh-Resume.pdf` is built from a single source of truth in a
-*sibling* project, so the file in `assets/` is a copy and editing it directly would be
-overwritten on the next build:
+`assets/Gurwinder-Singh-Resume.pdf` is produced by `scripts/build-resume.py`. The script
+holds the same summary, skills, experience, 14 projects, education and contact details that
+`index.html` publishes, so edit the script and rebuild rather than touching the PDF:
 
-```powershell
-cd "C:\Users\Lenovo\Desktop\Gurwinder Singh\Portfoleo"
-# edit src\data\portfolio.ts  (profile.summary, profile.website, skills, timeline, projects)
-node scripts/build_resume.mjs --pdf
-Copy-Item public\Gurwinder-Singh-Resume.pdf "C:\Users\Lenovo\Desktop\Gurwinder Singh\omniroute\portfolio\assets\" -Force
+```bash
+python3 -m venv /tmp/pdfenv
+/tmp/pdfenv/bin/pip install reportlab segno
+/tmp/pdfenv/bin/python scripts/build-resume.py
 ```
 
-- `profile.website` drives **both** the QR code and the footer URL on the printed page, so
-  it must match the live site. It is currently the Vercel URL; Vercel and GitHub Pages
-  serve identical files, and the QR points at Vercel.
-- `profile.linkedin` is rendered into the resume header and the contact block, so it
-  must match the `index.html` links. `npm run check` fails if they drift or if a
-  placeholder slug reappears.
-- The generator is self-contained: `build_resume.mjs` bundles the TypeScript data with
-  esbuild, generates the QR with a dependency-free encoder, and prints with headless
-  Chrome. It needs no extra tooling. `node scripts/check-qr.mjs` validates the encoder
-  (75 assertions) if the QR ever changes.
-- After copying, confirm the two files match by hash, not by size alone:
-  `Get-FileHash` on both paths should report the same SHA256.
+- Two A4 pages: charcoal name band, caramel section rules, live-portfolio card with a QR
+  code on the closing page. The QR and the footer URL both use
+  `gurwinder-portfolio.vercel.app`, so they must match the live site.
+- `DejaVu Sans` is used when the system has it; otherwise the build falls back to Helvetica.
+- When the site changes — experience, a new project, the skills list — update the matching
+  constants at the top of `scripts/build-resume.py` in the same commit and rebuild.
 
 ### Editing content
 
