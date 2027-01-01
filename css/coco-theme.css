@@ -71,13 +71,13 @@ body {
   border-radius: 16px !important;
   border: none !important;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease) !important;
 }
 
 .btn--solid:hover {
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
   box-shadow: 0 16px 28px rgba(232, 139, 54, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-  filter: brightness(1.04);
+  will-change: transform;
 }
 
 .btn--solid:active {
@@ -93,14 +93,15 @@ body {
   border-radius: 16px !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 0 6px 0 var(--coco-lip), 0 12px 20px rgba(0, 0, 0, 0.42) !important;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease) !important;
 }
 
 .btn--outline:hover,
 .btn--resume:hover {
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
   border-color: var(--coco-caramel) !important;
   box-shadow: 0 8px 0 var(--coco-lip), 0 16px 26px rgba(0, 0, 0, 0.5) !important;
+  will-change: transform;
 }
 
 .btn--outline:active,
@@ -115,13 +116,14 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 14px !important;
   box-shadow: 0 6px 0 var(--coco-lip), 0 12px 20px rgba(0, 0, 0, 0.42) !important;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease) !important;
 }
 
 .hero-tool:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
   border-color: var(--coco-caramel) !important;
   box-shadow: 0 9px 0 var(--coco-lip), 0 16px 24px rgba(0, 0, 0, 0.5) !important;
+  will-change: transform;
 }
 
 .hero-tool svg {
@@ -154,13 +156,14 @@ body {
   background: linear-gradient(160deg, var(--coco-surface), var(--coco-surface-dark)) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   box-shadow: 0 4px 0 var(--coco-lip), 0 8px 14px rgba(0, 0, 0, 0.38) !important;
-  transition: transform 0.15s ease, border-color 0.15s ease !important;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease) !important;
 }
 
 .social-link:hover,
 .social-link--on {
   border-color: var(--coco-caramel) !important;
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
+  will-change: transform;
 }
 
 /* Marquee strip: warm charcoal with caramel glow dots */
@@ -191,13 +194,16 @@ body {
   background: var(--coco-caramel);
 }
 
-/* Respect reduced motion preferences */
+@keyframes hero-tool-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2px, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .btn--solid,
-  .btn--outline,
-  .btn--resume,
-  .hero-tool,
-  .social-link {
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
