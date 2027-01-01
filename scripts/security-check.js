@@ -257,6 +257,36 @@ check("phrase rotation pauses while the document is hidden",
 check("hero phrase transition uses opacity and transform only",
   /transition: opacity 240ms var\(--ease\), transform 240ms var\(--ease\)/.test(css));
 
+section("responsive and touch");
+
+const mobileCss = read(path.join("css", "mobile-fix.css"));
+const autoFitCss = read(path.join("css", "auto-fit.css"));
+
+check("viewport covers the notch and the on-screen keyboard",
+  /<meta name="viewport"[^>]*width=device-width/.test(html) &&
+  /viewport-fit=cover/.test(html) &&
+  /interactive-widget=resizes-content/.test(html));
+check("the responsive layers are linked",
+  /href="css\/mobile-fix\.css(\?[^"]*)?"/.test(html) &&
+  /href="css\/auto-fit\.css(\?[^"]*)?"/.test(html));
+check("full-height blocks fall back from svh to vh",
+  !/100vh/.test(css) || /100svh/.test(css));
+check("safe-area insets are honoured",
+  /env\(safe-area-inset-bottom\)/.test(mobileCss) &&
+  /env\(safe-area-inset-left\)/.test(mobileCss));
+check("touch devices get 44px targets",
+  /\(pointer: coarse\)[\s\S]*?min-height:\s*44px/.test(mobileCss));
+check("touch keyboards cannot zoom the form fields",
+  /\.field input[^{]*\{[^}]*font-size:\s*16px/.test(mobileCss));
+check("the filter strip scrolls instead of overflowing on small screens",
+  /\.filters\s*\{[^}]*overflow-x:\s*auto/.test(mobileCss));
+check("project cards never wrap to three columns on a tablet",
+  /\.projects\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/.test(mobileCss));
+check("the phone background is a still frame, not the 240-frame scrub",
+  /STILL_ONLY/.test(bgJs) && /pointer: coarse/.test(bgJs));
+check("the mobile dock breakpoint matches the stylesheet",
+  /\(max-width: 820px\)/.test(mobileCss) && /\(max-width: 820px\)/.test(mainJs));
+
 section("resume");
 
 const pdfPath = path.join(ROOT, "assets", "Gurwinder-Singh-Resume.pdf");

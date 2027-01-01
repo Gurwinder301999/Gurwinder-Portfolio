@@ -11,11 +11,21 @@
   const bar    = $("#progress");
   const nav    = $("#primary-nav");
   const toggle = $("#nav-toggle");
-  function setNav(open) {
+  const narrowMq = typeof window.matchMedia === "function"
+    ? window.matchMedia("(max-width: 820px)")
+    : null;
+  function setNav(open, restoreFocus) {
     if (!nav || !toggle) return;
+    const wasOpen = nav.classList.contains("is-open");
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.classList.toggle("nav-open", open);
+    if (open && !wasOpen) {
+      const first = $(".nav a", nav);
+      if (first) window.setTimeout(() => first.focus({ preventScroll: true }), 60);
+    } else if (!open && wasOpen && restoreFocus !== false) {
+      toggle.focus({ preventScroll: true });
+    }
   }
 
   if (toggle) {
@@ -25,19 +35,26 @@
       if (willOpen && navigator.vibrate) try { navigator.vibrate(10); } catch {}
     });
   }
-  $$(".nav a").forEach((link) => link.addEventListener("click", () => setNav(false)));
+  $$(".nav a").forEach((link) => link.addEventListener("click", () => setNav(false, false)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setNav(false);
+    if (e.key === "Escape" && nav && nav.classList.contains("is-open")) {
+      setNav(false);
+    }
   });
+  if (narrowMq && typeof narrowMq.addEventListener === "function") {
+    narrowMq.addEventListener("change", (event) => {
+      if (!event.matches) setNav(false, false);
+    });
+  }
   document.addEventListener("click", (e) => {
     if (!nav || !nav.classList.contains("is-open")) return;
     if (nav.contains(e.target) || (toggle && toggle.contains(e.target))) return;
-    setNav(false);
+    setNav(false, false);
   });
   let lastY = window.scrollY;
   window.addEventListener("scroll", () => {
     if (!nav || !nav.classList.contains("is-open")) { lastY = window.scrollY; return; }
-    if (Math.abs(window.scrollY - lastY) > 12) setNav(false);
+    if (Math.abs(window.scrollY - lastY) > 12) setNav(false, false);
   }, { passive: true });
   let scrollQueued = false;
   function onScroll() {
@@ -500,8 +517,7 @@
   (() => {
     const dock = $("#mobile-dock");
     if (!dock) return;
-    const mq = window.matchMedia("(max-width: 768px)");
-    if (!mq.matches) return;
+    const mq = window.matchMedia("(max-width: 820px)");
     const footer = $(".site-footer");
     let ticking = false;
     function updateDock() {
@@ -511,10 +527,18 @@
       dock.classList.toggle("is-hidden", nearFooter || navOpen);
     }
     window.addEventListener("scroll", () => {
+      if (!mq.matches) return;
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(updateDock);
     }, { passive: true });
+    window.addEventListener("resize", updateDock, { passive: true });
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", () => {
+        if (!mq.matches) dock.classList.remove("is-hidden");
+        updateDock();
+      });
+    }
     if (nav && "MutationObserver" in window) {
       new MutationObserver(updateDock).observe(nav, { attributes: true, attributeFilter: ["class"] });
     }
