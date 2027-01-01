@@ -175,9 +175,9 @@ python3 -m venv /tmp/pdfenv
 - Sections follow the site: summary and headline numbers, technical skills, professional
   experience, services, education and training, all 14 projects (each with the same
   "How it works" note the site shows), then the portfolio card.
-- `assets/resume-portrait.jpg` is a 480×480 square crop of `frames/frame_000000.jpg`. It is
-  kept as the source crop but nothing embeds it right now; the PDF header was made text-only
-  on request. Re-adding a photo means drawing it in `header_first()` again.
+- The PDF header is text only by request; there is no photograph in it. The old
+  `assets/resume-portrait.jpg` crop was removed (it is still in git history if it is ever
+  wanted back) — re-adding a photo means drawing it in `header_first()` again.
 - Wording is copy-edited for grammar and one serial-comma style throughout; the site's own
   copy is edited separately, so expect small differences between the two.
 - `DejaVu Sans` is used when the system has it; otherwise the build falls back to Helvetica.
