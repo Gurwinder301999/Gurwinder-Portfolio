@@ -1390,6 +1390,11 @@ a.contact__row:hover { color: var(--accent); }
   transition-delay: calc(var(--i, 0) * 40ms);
 }
 
+@media (scripting: none) {
+  .reveal,
+  .project { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
 @media (min-width: 981px) {
   .exp--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -1636,6 +1641,7 @@ a, button, input, textarea, select, label, .filter {
 }
 
 .hero {
+  position: relative;
   isolation: isolate;
   overflow: clip;
 }

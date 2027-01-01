@@ -276,6 +276,20 @@ Device behaviour worth knowing before changing anything:
   use `max(padding, env(safe-area-inset-*))`, so landscape text is never clipped.
 - **Landscape phones** (≤ 500 px tall) shrink the portrait ring, hide the dock and drop
   the padding it needed.
+- **Scroll reveals fire on any intersection.** The reveal observer used to wait for 12 % of
+  an element to be visible, which is unreachable for the portfolio panel — fourteen stacked
+  cards make it several thousand pixels tall, more than eight phone screens. On a 390 px
+  phone the best possible ratio was about 0.119, so that panel never faded in and the whole
+  portfolio stayed invisible: a hole between About and Highlights the height of the section,
+  showing only the fixed background frame. The observer now uses `threshold: 0`, a one-off
+  sweep after `load` catches anything already on screen, and `@media (scripting: none)`
+  shows revealed content when scripts never run at all.
+- **The hero glow cannot widen the page.** `.hero::before` is the amber radial glow, offset
+  with `right: -8%`. `.hero` had `overflow: clip` but no `position`, so the absolutely
+  positioned pseudo resolved against `.page` instead and escaped the clip — 115 px of
+  horizontal scroll on any desktop, exactly 8 % of 1440. `.hero` now establishes the
+  containing block, so the glow is clipped where it was meant to be and `scrollWidth`
+  matches the viewport on every width tested (320 px to 2560 px).
 - **The two legal pages get the same treatment.** They load `css/styles.css` plus
   `css/mobile-fix.css` and `js/main.js`, so tap targets, notches and the 16 px field
   rule apply there too; the flat theme stays home-page only by design.
