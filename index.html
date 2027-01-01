@@ -27,13 +27,11 @@
 <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin />
 <link rel="preload" as="image" href="frames/frame_000000.jpg" fetchpriority="high" />
 
-<link rel="stylesheet" href="css/styles.css?v=7" />
-<link rel="stylesheet" href="css/mobile-fix.css?v=6" />
+<link rel="stylesheet" href="css/styles.css?v=8" />
+<link rel="stylesheet" href="css/mobile-fix.css?v=7" />
 <link rel="stylesheet" href="css/auto-fit.css?v=6" />
 <link rel="stylesheet" href="css/coco-theme.css?v=15" />
 
@@ -87,7 +85,7 @@
 }
 </script>
 </head>
-<body>
+<body class="has-dock">
 
 <div class="bg-stage" aria-hidden="true">
   <canvas id="frame-canvas"></canvas>
@@ -987,25 +985,25 @@
           <div class="form__row">
             <div class="field">
               <label class="sr-only" for="name">Your Name</label>
-              <input id="name" name="name" type="text" placeholder="Your Name" autocomplete="name" />
+              <input id="name" name="name" type="text" placeholder="Your Name" autocomplete="name" autocapitalize="words" enterkeyhint="next" />
               <span class="field__error" role="alert"></span>
             </div>
             <div class="field">
               <label class="sr-only" for="email">Your Email</label>
-              <input id="email" name="email" type="email" placeholder="Your Email" autocomplete="email" />
+              <input id="email" name="email" type="email" placeholder="Your Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" enterkeyhint="next" />
               <span class="field__error" role="alert"></span>
             </div>
           </div>
 
           <div class="field">
             <label class="sr-only" for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" placeholder="Subject — role, project or deployment" />
+            <input id="subject" name="subject" type="text" placeholder="Subject — role, project or deployment" autocomplete="off" enterkeyhint="next" />
             <span class="field__error" role="alert"></span>
           </div>
 
           <div class="field">
             <label class="sr-only" for="message">Your Message</label>
-            <textarea id="message" name="message" placeholder="Your Message" rows="4"></textarea>
+            <textarea id="message" name="message" placeholder="Your Message" rows="4" enterkeyhint="send"></textarea>
             <span class="field__error" role="alert"></span>
           </div>
 
@@ -1073,7 +1071,7 @@
   </nav>
 
   <script src="js/background.js?v=6"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
   <script src="js/animations.js?v=5"></script>
   <script src="js/bend.js?v=3"></script>
 

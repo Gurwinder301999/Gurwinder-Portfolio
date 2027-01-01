@@ -49,8 +49,8 @@ git, and a third-party host being compromised. Those are what the controls below
 | `rel="noopener"` on every `target="_blank"` | `index.html` | The opened page reaching back via `window.opener` |
 
 The CSP is deliberately strict and was verified in headless Chrome against the real
-header set: the sweep, radial reveal, counters, quote slider, canvas background and
-Google Fonts all still work, and an injected inline script is refused. `style-src`
+header set: the sweep, radial reveal, counters, quote slider, canvas background and the
+self-hosted fonts all still work, and an injected inline script is refused. `style-src`
 carries `'unsafe-inline'` because the reveal and sweep effects write `element.style`
 at runtime; `script-src` does not need it, since there is no inline script and the
 `application/ld+json` block is data the browser never executes.
@@ -69,9 +69,9 @@ A new external script, font, or analytics tag will be **blocked by the CSP** unt
 adding a third party, ask whether the site needs it: each one is a supply-chain risk,
 and `privacy.html` states exactly what is loaded.
 
-If you do add one, re-run `npm run check`. It asserts that only the Google Fonts hosts
-are contacted and that no analytics or tag manager is present, so the privacy policy
-stays true.
+If you do add one, re-run `npm run check`. It asserts that no third-party host is
+contacted at all — the fonts are local as of the mobile pass — and that no analytics or
+tag manager is present, so the privacy policy stays true.
 
 ## Layout
 
@@ -205,9 +205,10 @@ python3 -m venv /tmp/pdfenv
 
 ### Privacy claims must stay true
 
-The site sets no cookies and loads no analytics; the only third-party request is Google
-Fonts. If you add a tracker or connect the form to a backend, add a consent banner and
-update `privacy.html` first — otherwise the policy becomes untrue.
+The site sets no cookies, loads no analytics and makes **no third-party requests**: the
+two typefaces are served from `assets/fonts/` instead of Google's CDN. If you add a
+tracker or connect the form to a backend, add a consent banner and update `privacy.html`
+first — otherwise the policy becomes untrue.
 
 ### Verification limits
 
@@ -248,6 +249,9 @@ Device behaviour worth knowing before changing anything:
 - **Mobile dock** (Call / Email / Hire Me) appears at ≤ 820 px, hides near the footer
   and the contact section, and shares its breakpoint with `js/main.js` — `npm test`
   fails if the two drift apart. `.to-top` sits 88 px up so it never lands under it.
+  The dock only exists on the home page, so the clearance it needs is scoped to
+  `body.has-dock`; `privacy.html` and `terms.html` keep their normal footer
+  padding instead of reserving space for a dock they do not have.
 - **Touch targets** are 44 px minimum, form fields are 16 px (iOS will not zoom in on
   focus), and hover-only affordances — the thumbnail scale, link underlines — are
   switched off for `(hover: none)`.
@@ -263,6 +267,9 @@ Device behaviour worth knowing before changing anything:
   use `max(padding, env(safe-area-inset-*))`, so landscape text is never clipped.
 - **Landscape phones** (≤ 500 px tall) shrink the portrait ring, hide the dock and drop
   the padding it needed.
+- **The two legal pages get the same treatment.** They load `css/styles.css` plus
+  `css/mobile-fix.css` and `js/main.js`, so tap targets, notches and the 16 px field
+  rule apply there too; the flat theme stays home-page only by design.
 - `npm test` includes a "responsive and touch" section that checks the viewport meta,
   the svh fallback, the touch rules, the filters strip, the tablet grid and the
   still-frame decision.
