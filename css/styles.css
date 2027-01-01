@@ -20,6 +20,7 @@
   --radius-sm: 12px;
   --radius-pill: 999px;
   --container: 1180px;
+  --card-inset: 26px;
   --gap: 22px;
   --header-h: 68px;
   --shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
@@ -411,12 +412,13 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: var(--card-inset);
   backdrop-filter: blur(var(--panel-blur)) saturate(130%);
   -webkit-backdrop-filter: blur(var(--panel-blur)) saturate(130%);
   box-shadow: var(--shadow);
 }
-.panel--flush { padding: 26px 0 0; }
+.panel--flush { padding: var(--card-inset) 0 0; }
+.panel--flush > .panel__head { padding-inline: var(--card-inset); }
 
 .panel__head {
   display: flex;
@@ -857,7 +859,7 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 0 26px 22px;
+  padding: 0 var(--card-inset) 22px;
 }
 .filter {
   padding: 9px 16px;
@@ -883,7 +885,7 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
-  padding: 0 26px;
+  padding: 0 var(--card-inset);
 }
 .project {
   position: relative;
@@ -1033,7 +1035,7 @@ h1, h2, h3, h4 { line-height: 1.1; font-weight: 700; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  padding: 26px;
+  padding: var(--card-inset);
 }
 
 .project.is-out { display: none; }
@@ -1389,10 +1391,8 @@ a.contact__row:hover { color: var(--accent); }
   .nav a::after { left: 4px; right: auto; width: 22px; bottom: 7px; }
   .nav-toggle { display: grid; }
   .header-cta { display: none; }
-  .panel { padding: 20px; }
-  .filters,
-  .projects { padding-inline: 20px; }
-  .portfolio__foot { padding: 22px 20px; }
+  :root { --card-inset: 20px; }
+  .portfolio__foot { padding: 22px var(--card-inset); }
   .portrait__year { font-size: 24px; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -1408,10 +1408,9 @@ a.contact__row:hover { color: var(--accent); }
 }
 
 @media (max-width: 560px) {
+  :root { --card-inset: 18px; }
   .container { padding-inline: 18px; }
-  .panel { padding: 18px; border-radius: 12px; }
-  .filters,
-  .projects { padding-inline: 18px; }
+  .panel { border-radius: 12px; }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .services { grid-template-columns: minmax(0, 1fr); }
   .form__row { grid-template-columns: minmax(0, 1fr); }

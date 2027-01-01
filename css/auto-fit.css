@@ -33,7 +33,7 @@ body {
 }
 
 .projects {
-  padding-inline: var(--fit-gutter);
+  padding-inline: var(--card-inset);
 }
 
 img,
