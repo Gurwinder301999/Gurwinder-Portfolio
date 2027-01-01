@@ -204,6 +204,91 @@ PROJECTS = [
     ),
 ]
 
+SERVICES = [
+    ("IT Support & Desktop Support", "Desktops, laptops, printers and peripherals, resolved fast."),
+    ("Network Setup & Administration", "LAN / WAN, DHCP, DNS, VLANs and enterprise Wi-Fi."),
+    ("VoIP / IP-PBX Deployment", "Asterisk servers, SIP endpoints and dial plans."),
+    ("Windows & Linux Server Admin", "Active Directory, hardening and log monitoring."),
+    ("IP CCTV & Access Control", "Cameras, PoE switching and biometric access control."),
+    ("Ticketing, SLAs & Documentation", "Asset records, maintenance schedules and remote support."),
+]
+
+# Keyed by the position of the matching entry in PROJECTS.
+HOW_IT_WORKS = {
+    2: (
+        "VoIP call flow — SIP, RTP and the dial plan",
+        "An IP desk phone is a small computer: when a call starts it sends a SIP message to the call "
+        "server, which decides whether the number is an internal extension, a department ring group or "
+        "an outside line, then routes the call and tells both phones where to send their audio.",
+    ),
+    3: (
+        "Handsets that configure themselves",
+        "DHCP options 66 and 150 are the mechanism: a new handset asks for an address, and those two "
+        "options tell it where to fetch its configuration file from. QoS then marks voice packets so "
+        "the switch forwards them ahead of ordinary file and web traffic when the link gets busy.",
+    ),
+    4: (
+        "Asterisk in place of the hardware exchange",
+        "Asterisk is software that replaces a phone exchange: PJSIP channels manage registered "
+        "handsets, RTP carries the audio, and the dial plan decides where a dialled number goes. "
+        "Fail2ban watches the auth log for repeated failed SIP logins and blocks those addresses.",
+    ),
+    5: (
+        "Cameras over PoE, on their own segment",
+        "A PoE switch sends power and data down one cable, so each camera needs a single outlet "
+        "instead of a data point plus a power socket. Because an IP camera records digitally and "
+        "sends video over the network, live view and remote playback work from a browser or a phone.",
+    ),
+    6: (
+        "Idempotence makes hardening safe to re-run",
+        "A hardening script that has already run changes nothing on its second pass, so it can be "
+        "applied to a new host, re-applied during patching and scheduled as an audit. CIS benchmarks "
+        "are the reference because they are published consensus rather than personal preference.",
+    ),
+    7: (
+        "Discovery from the wire, not from guesswork",
+        "CDP and LLDP let devices announce themselves to directly connected neighbours, so one query "
+        "returns what is physically attached to a port. Combining that neighbour table with interface "
+        "addresses separates a genuine link from two devices that share a segment.",
+    ),
+    8: (
+        "A lab that lets you break things first",
+        "Anything planned for a client is built and broken on purpose in the home lab first, so the "
+        "failure costs a Saturday instead of a production incident. Two NICs on the firewall make it "
+        "behave like a real site: one faces an isolated subnet standing in for the internet.",
+    ),
+    9: (
+        "The three numbers that decide intelligibility",
+        "Every finished call leaves a call detail record, written whether it succeeded or failed. "
+        "Packet loss, jitter and latency decide whether a call is intelligible, and because codecs "
+        "conceal small amounts of all three, a call often sounds acceptable on alarming numbers.",
+    ),
+    10: (
+        "Triage that escalates instead of guessing",
+        "Ticket text is matched against known signatures and the confidence of that match decides what "
+        "happens: a strong match runs its checks, a weak one is escalated. Each signature names the "
+        "checks to run rather than the answer to report, which makes an automated fix defensible.",
+    ),
+    11: (
+        "One definition, two directions",
+        "Group membership decides what a user can actually reach, and it is where hand-built accounts "
+        "go wrong. Onboarding and offboarding are scripted from one definition of the person, so a "
+        "change to it applies to both directions at once.",
+    ),
+    12: (
+        "Backups that are restored, not just written",
+        "The 3-2-1 rule is a shape rather than a product: three copies, two media types, one kept off "
+        "site. Scheduling matters more than tooling, and restore drills turn recovery time into a "
+        "measured figure instead of an estimate.",
+    ),
+    13: (
+        "An inventory that is found again",
+        "A device record is worth keeping only if it answers the support question that actually "
+        "arrives: hostname, model, serial, assigned user, subnet and warranty end date. Remaining "
+        "coverage is calculated at read time, so the dashboard shows what is true today.",
+    ),
+}
+
 EDUCATION = [
     {
         "title": "CCNA Training — Cisco Certified Network Associate track",
@@ -240,6 +325,18 @@ entry_title = ParagraphStyle(
 )
 entry_meta = ParagraphStyle(
     "entry_meta", fontName="Body", fontSize=8.1, leading=13.2, color=CARAMEL_SOFT
+)
+detail_label = ParagraphStyle(
+    "detail_label", fontName="Body-Bold", fontSize=8.1, leading=11.6, color=CARAMEL_SOFT
+)
+detail_body = ParagraphStyle(
+    "detail_body",
+    fontName="Body",
+    fontSize=8.4,
+    leading=12.2,
+    color=MUTED,
+    alignment=TA_JUSTIFY,
+    spaceBefore=1,
 )
 bullet = ParagraphStyle(
     "bullet",
@@ -535,10 +632,31 @@ def build(out_path):
         for p in job["points"]:
             story.append(Paragraph(p, bullet, bulletText="•"))
 
+    story.append(SectionHeading("Services", content_w))
+    for name, line in SERVICES:
+        story.append(
+            Paragraph(
+                "<b>" + name + "</b> — " + line,
+                bullet,
+                bulletText="•",
+            )
+        )
+
     story.append(SectionHeading("Projects", content_w))
     for i, (title, meta, desc) in enumerate(PROJECTS):
         block = entry(title, meta, [], content_w, desc=desc)
         story.append(KeepTogether(block))
+        if i in HOW_IT_WORKS:
+            label, body_text = HOW_IT_WORKS[i]
+            story.append(
+                KeepTogether(
+                    [
+                        Spacer(1, 2),
+                        Paragraph("How it works — " + label, detail_label),
+                        Paragraph(body_text, detail_body),
+                    ]
+                )
+            )
         if i != len(PROJECTS) - 1:
             story.append(Spacer(1, 7.5))
 
