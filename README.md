@@ -227,3 +227,42 @@ Modern evergreen browsers. Uses `clip-path`, Web Animations, `IntersectionObserv
 `ResizeObserver`-free layout, and CSS custom properties. Respects
 `prefers-reduced-motion`. Touch devices get simplified hover behaviour and no radial
 reveal on buttons.
+
+## Phones, tablets and wide screens
+
+One layout, five bands. `css/styles.css` holds the desktop design,
+`css/mobile-fix.css` is the responsive layer, `css/auto-fit.css` the fluid
+type/width layer, and `css/coco-theme.css` the flat theme — it loads last, so its
+`!important` rules win any argument.
+
+| Width | Layout |
+| --- | --- |
+| ≤ 600 px | one column: projects 1-up, stats 2-up, features and services stacked, centred hero, full-width CTAs |
+| 601–820 px | stacked panels, projects 2-up, 56 px header with a slide-down menu, mobile dock at the bottom |
+| 821–1000 px | desktop header, hero stacked (it splits at 981 px), projects 2-up |
+| 1001–1080 px | hero side-by-side, projects 3-up |
+| 1081 px + | full desktop grid; the container widens to 1240 px at 1440 px and 1340 px at 1800 px |
+
+Device behaviour worth knowing before changing anything:
+
+- **Mobile dock** (Call / Email / Hire Me) appears at ≤ 820 px, hides near the footer
+  and the contact section, and shares its breakpoint with `js/main.js` — `npm test`
+  fails if the two drift apart. `.to-top` sits 88 px up so it never lands under it.
+- **Touch targets** are 44 px minimum, form fields are 16 px (iOS will not zoom in on
+  focus), and hover-only affordances — the thumbnail scale, link underlines — are
+  switched off for `(hover: none)`.
+- **Phones and tablets do not download the 240-frame scroll animation.**
+  `js/background.js` draws the single frame that is already in the page
+  (`frames/frame_000000.jpg`, the hero portrait) and stops; that is ~27 KB instead of
+  ~6.6 MB. Desktop still scrubs the whole sequence. Reduced-motion visitors get the same
+  still frame on touch devices — a static image is not motion — and no frames at all on
+  desktop.
+- **Pull-to-refresh works on phones.** `overscroll-behavior-y: none` was only needed to
+  protect the scroll-scrub, so it is lifted at ≤ 820 px.
+- **Notches and rounded corners**: `viewport-fit=cover` is set and the mobile gutters
+  use `max(padding, env(safe-area-inset-*))`, so landscape text is never clipped.
+- **Landscape phones** (≤ 500 px tall) shrink the portrait ring, hide the dock and drop
+  the padding it needed.
+- `npm test` includes a "responsive and touch" section that checks the viewport meta,
+  the svh fallback, the touch rules, the filters strip, the tablet grid and the
+  still-frame decision.

@@ -5,8 +5,11 @@
   const SMOOTHING_FAST  = 0.2;
   const SMOOTHING_REST  = 0.08;
   const NEARBY_RADIUS   = 12;
-  const MAX_CONCURRENT  = 6;
   const LOADER_MAX_WAIT = 2200;
+  const COARSE = typeof window.matchMedia === "function"
+    && window.matchMedia("(pointer: coarse)").matches;
+  const STILL_ONLY = COARSE || window.innerWidth <= 820;
+  const MAX_CONCURRENT = STILL_ONLY ? 3 : 6;
   const WEBP_OK = document.createElement("canvas")
     .toDataURL("image/webp").indexOf("image/webp") === 0;
   const FRAME_SRC = (i) =>
@@ -22,11 +25,9 @@
   const ctx = canvas.getContext("2d", { alpha: false });
   const frames    = new Map();
 
-  const isLowEndMobile = window.innerWidth < 600 && (conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
-
   const reducedMotion = typeof window.matchMedia === "function"
     && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) {
+  if (reducedMotion && !STILL_ONLY) {
     if (loader) loader.classList.add("is-done");
     return;
   }
@@ -56,6 +57,14 @@
       frames.set(index, img);
       loadedCount += 1;
       paintLoader();
+      if (STILL_ONLY) {
+        if (index === 0) {
+          draw(img);
+          lastDrawn = 0;
+          reveal();
+        }
+        return;
+      }
       if (!revealed && index === Math.round(target)) reveal();
       if (!isTicking) wake();
     };
@@ -76,6 +85,7 @@
   }
 
   function pump() {
+    if (STILL_ONLY) return;
     const center = Math.round(target);
     for (let d = -NEARBY_RADIUS; d <= NEARBY_RADIUS; d++) requestFrame(center + d);
     let active = inFlight.size;
@@ -100,7 +110,7 @@
   }
 
   function resizeCanvas(force) {
-    const cap = window.innerWidth < 900 ? 1.4 : 1.8;
+    const cap = STILL_ONLY ? 1 : (window.innerWidth < 900 ? 1.4 : 1.8);
     const dpr = Math.min(window.devicePixelRatio || 1, cap);
     const w = Math.round(window.innerWidth * dpr);
     const h = Math.round(window.innerHeight * dpr);
@@ -108,15 +118,23 @@
     canvas.width  = w;
     canvas.height = h;
     lastDrawn = -1;
+    if (STILL_ONLY) {
+      const still = frames.get(0);
+      if (still) draw(still);
+      return;
+    }
     wake();
   }
 
   function draw(img) {
     const cw = canvas.width;
     const ch = canvas.height;
-    const scale = Math.max(cw / img.width, ch / img.height);
-    const dw = img.width * scale;
-    const dh = img.height * scale;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
     ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
   }
 
@@ -171,7 +189,7 @@
 
   function onResize() { resizeCanvas(); }
 
-  window.addEventListener("scroll", wake, { passive: true });
+  if (!STILL_ONLY) window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("orientationchange", () => {
     window.setTimeout(() => resizeCanvas(true), 150);
@@ -181,23 +199,44 @@
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       isTicking = false;
       lastTime = 0;
-    } else {
+    } else if (!STILL_ONLY) {
       wake();
     }
   });
   window.setTimeout(reveal, LOADER_MAX_WAIT);
+
+  function stillBackdrop() {
+    const poster = document.querySelector(".portrait__frame img");
+    const paint = (img) => {
+      if (!img || !img.naturalWidth) { requestFrame(0); return; }
+      frames.set(0, img);
+      draw(img);
+      lastDrawn = 0;
+      reveal();
+    };
+    if (poster && poster.complete) paint(poster);
+    else if (poster) poster.addEventListener("load", () => paint(poster), { once: true });
+    else requestFrame(0);
+    window.setTimeout(() => { if (!revealed) requestFrame(0); }, 400);
+  }
+
   function start() {
     if (started) return;
     started = true;
+    if (STILL_ONLY) return;
     pump();
     wake();
   }
   window.addEventListener("load", start, { once: true });
   if (document.readyState === "complete") start();
   resizeCanvas();
-  requestFrame(0);
-  requestFrame(TOTAL_FRAMES - 1);
-  requestFrame(1);
-  requestFrame(2);
-  wake();
+  if (STILL_ONLY) {
+    stillBackdrop();
+  } else {
+    requestFrame(0);
+    requestFrame(TOTAL_FRAMES - 1);
+    requestFrame(1);
+    requestFrame(2);
+    wake();
+  }
 })();

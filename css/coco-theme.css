@@ -398,3 +398,17 @@ html {
     text-align: center;
   }
 }
+
+/* Landscape on notched phones: keep the gutters clear of the cutout. */
+@media (max-width: 820px) {
+  .container {
+    padding-left: max(var(--fit-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--fit-gutter), env(safe-area-inset-right));
+  }
+
+  .container.header-inner,
+  .container.footer-inner {
+    padding-left: max(var(--content-edge), env(safe-area-inset-left));
+    padding-right: max(var(--content-edge), env(safe-area-inset-right));
+  }
+}

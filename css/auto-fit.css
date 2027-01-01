@@ -110,6 +110,13 @@ video {
   padding-block: clamp(56px, 9vw, 128px);
 }
 
+@media (min-width: 1440px) {
+  :root { --container: 1240px; }
+}
+@media (min-width: 1800px) {
+  :root { --container: 1340px; }
+}
+
 @media (min-width: 821px) {
   .hero {
     padding-bottom: clamp(72px, 9vw, 140px);
