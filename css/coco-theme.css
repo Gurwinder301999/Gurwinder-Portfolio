@@ -9,6 +9,12 @@
   --coco-caramel-light: #F0A35E;
   --coco-white: #FFFFFF;
   --coco-muted: #C4C7CC;
+  --content-edge: calc(var(--fit-gutter) + var(--card-inset));
+}
+
+.container.header-inner,
+.container.footer-inner {
+  padding-inline: var(--content-edge);
 }
 
 /* Smooth base and warm charcoal backdrop */
@@ -27,7 +33,7 @@ body {
 
 /* Hero copy stage: 3D glassmorphic caramel-tinted panel */
 .hero__copy {
-  padding: 28px 26px;
+  padding: 28px var(--card-inset);
   border-radius: 26px;
   background: linear-gradient(145deg, rgba(232, 139, 54, 0.22), rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(255, 255, 255, 0.42);
