@@ -79,6 +79,7 @@ tag manager is present, so the privacy policy stays true.
 |---|---|
 | `index.html` | The single page: hero, about, skills, portfolio, highlights, how-it-works, services, contact |
 | `privacy.html`, `terms.html` | Privacy policy and terms of use (plain-English, no trackers — see below) |
+| `assets/favicon*`, `assets/apple-touch-icon.png` | The GS monogram icon set: 512 px, 32 px, a four-frame `.ico` and a 180 px opaque touch icon |
 | `css/styles.css` | Design tokens + every component. Sections are numbered in comments |
 | `js/background.js` | Scroll-scrubbed background: 240 frames mapped to whole-page scroll progress, with a frame-rate-independent lerp |
 | `js/main.js` | Sticky header, scroll spy, reveal-on-scroll, stat counters, portfolio filters, notes slider, radial-reveal buttons, name colour sweep, contact form |
