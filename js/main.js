@@ -1,3 +1,4 @@
+// This website is made by Gurwinder Singh
 (() => {
   "use strict";
   const $  = (sel, root = document) => root.querySelector(sel);

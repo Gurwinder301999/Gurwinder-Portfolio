@@ -1,3 +1,4 @@
+// This website is made by Gurwinder Singh
 (() => {
   "use strict";
   const reduceMotion = typeof window.matchMedia === "function" &&
