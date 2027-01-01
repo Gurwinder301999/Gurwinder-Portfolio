@@ -65,8 +65,8 @@ SUMMARY = (
     "IT Support Engineer based in Janakpuri East, New Delhi, with 3 years of hands-on experience in "
     "desktop support, network administration, VoIP deployment, and Windows and Linux system "
     "administration. Currently keeps end users and infrastructure at Cromptech Integrated Solutions "
-    "provisioned, documented, and online. CCNA certified in 2025 through PyNet Labs; work spans "
-    "14 documented projects, 60+ VoIP endpoints provisioned, and 99.9% telecom uptime kept."
+    "provisioned, documented, and online. Completed CCNA training at PyNet Labs in 2025; work "
+    "spans 14 documented projects, 60+ VoIP endpoints provisioned, and 99.9% telecom uptime kept."
 )
 
 HIGHLIGHTS = (
@@ -201,12 +201,12 @@ PROJECTS = [
 
 EDUCATION = [
     {
-        "title": "CCNA — Cisco Certified Network Associate",
+        "title": "CCNA Training — Cisco Certified Network Associate track",
         "org": "PyNet Labs",
         "meta": "2025",
         "points": [
             "Routing and switching, subnetting and VLAN design, OSPF, access control lists, NAT and "
-            "device hardening, practised on Cisco labs.",
+            "device hardening, practised on Cisco lab topologies.",
         ],
     },
     {
@@ -537,7 +537,7 @@ def build(out_path):
         if i != len(PROJECTS) - 1:
             story.append(Spacer(1, 7.5))
 
-    story.append(SectionHeading("Education & Certifications", content_w))
+    story.append(SectionHeading("Education & Training", content_w))
     for i, edu in enumerate(EDUCATION):
         block = [Paragraph(edu["title"], entry_title)]
         edu_meta = Table(
