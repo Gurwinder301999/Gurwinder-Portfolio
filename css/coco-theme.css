@@ -257,24 +257,55 @@ body,
   .nav { background-color: var(--flat-grey) !important; }
 }
 
+/* Project thumbnails: real photos, dark scrim keeps labels readable */
 .project__thumb {
   aspect-ratio: 4 / 3 !important;
-  display: flex;
-  align-items: center;
-  padding: 18px;
-  background-image:
-    radial-gradient(circle at 84% 52%, rgba(232, 139, 54, 0.16) 0 20%, transparent 21%),
-    radial-gradient(circle at 84% 52%, transparent 0 28%, rgba(232, 139, 54, 0.22) 28.5% 29.5%, transparent 30%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: auto, auto, 16px 16px;
+  display: block;
+  padding: 0;
+  background-image: none;
+}
+
+.project__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.9) contrast(1.04) brightness(0.92);
+}
+
+.project__thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 19, 21, 0.86) 0%,
+    rgba(18, 19, 21, 0.34) 34%,
+    rgba(18, 19, 21, 0.06) 58%,
+    rgba(18, 19, 21, 0.72) 100%
+  );
+}
+
+.project__thumb::after {
+  z-index: 2;
 }
 
 .project__word {
-  position: relative;
-  left: auto;
-  top: auto;
-  right: auto;
-  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  left: 14px;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.78);
+}
+
+.project__badge {
+  z-index: 2;
 }
 
 .bg-scrim {
