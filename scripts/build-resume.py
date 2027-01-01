@@ -144,16 +144,16 @@ PROJECTS = [
         "segregation, automated extension provisioning, and a zero-downtime dial plan cutover.",
     ),
     (
-        "LG House, Civil Lines — Asterisk Server on Rocky Linux",
-        "VoIP & Telephony · May — Jun 2025",
-        "Engineered the Asterisk IP-PBX on Rocky Linux with 25+ endpoints, hardened security rules, "
-        "tuned kernel networking, and continuous log monitoring.",
-    ),
-    (
         "Chhattisgarh Bhawan — CCTV, Wi-Fi & Access Control",
         "Security & CCTV · Jan — Jun 2026",
         "Delivered a building-wide build in one coordinated project: IP CCTV, a secure segmented data "
         "network, enterprise Wi-Fi, and biometric access control, commissioned and handed over.",
+    ),
+    (
+        "LG House, Civil Lines — Asterisk Server on Rocky Linux",
+        "VoIP & Telephony · May — Jun 2025",
+        "Engineered the Asterisk IP-PBX on Rocky Linux with 25+ endpoints, hardened security rules, "
+        "tuned kernel networking, and continuous log monitoring.",
     ),
     (
         "Linux Hardening Baseline — Rocky & CentOS",
@@ -227,13 +227,13 @@ HOW_IT_WORKS = {
         "options tell it where to fetch its configuration file from. QoS then marks voice packets so "
         "the switch forwards them ahead of ordinary file and web traffic when the link gets busy.",
     ),
-    4: (
+    5: (
         "Asterisk in place of the hardware exchange",
         "Asterisk is software that replaces a phone exchange: PJSIP channels manage registered "
         "handsets, RTP carries the audio, and the dial plan decides where a dialled number goes. "
         "Fail2ban watches the auth log for repeated failed SIP logins and blocks those addresses.",
     ),
-    5: (
+    4: (
         "Cameras over PoE, on their own segment",
         "A PoE switch sends power and data down one cable, so each camera needs a single outlet "
         "instead of a data point plus a power socket. Because an IP camera records digitally and "
