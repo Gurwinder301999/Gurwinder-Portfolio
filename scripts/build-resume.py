@@ -61,6 +61,9 @@ CONTACT = (
 )
 SITE = "gurwinder-portfolio.vercel.app"
 
+# Square head-and-shoulders crop of frames/frame_000000.jpg, committed alongside the PDF.
+PHOTO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "resume-portrait.jpg")
+
 SUMMARY = (
     "IT Support Engineer based in Janakpuri East, New Delhi, with 3 years of hands-on experience in "
     "desktop support, network administration, VoIP deployment, and Windows and Linux system "
@@ -311,7 +314,7 @@ EDUCATION = [
 ]
 
 body = ParagraphStyle(
-    "body", fontName="Body", fontSize=9.1, leading=13.6, color=INK, alignment=TA_JUSTIFY
+    "body", fontName="Body", fontSize=8.9, leading=13.2, color=INK, alignment=TA_JUSTIFY
 )
 small = ParagraphStyle("small", fontName="Body", fontSize=8.5, leading=12.6, color=MUTED)
 skill_label = ParagraphStyle(
@@ -321,19 +324,19 @@ skill_value = ParagraphStyle(
     "skill_value", fontName="Body", fontSize=8.6, leading=12.8, color=INK
 )
 entry_title = ParagraphStyle(
-    "entry_title", fontName="Body-Bold", fontSize=9.4, leading=13.2, color=CHARCOAL
+    "entry_title", fontName="Body-Bold", fontSize=9.0, leading=12.6, color=CHARCOAL
 )
 entry_meta = ParagraphStyle(
     "entry_meta", fontName="Body", fontSize=8.1, leading=13.2, color=CARAMEL_SOFT
 )
 detail_label = ParagraphStyle(
-    "detail_label", fontName="Body-Bold", fontSize=8.1, leading=11.6, color=CARAMEL_SOFT
+    "detail_label", fontName="Body-Bold", fontSize=7.9, leading=11.0, color=CARAMEL_SOFT
 )
 detail_body = ParagraphStyle(
     "detail_body",
     fontName="Body",
-    fontSize=8.4,
-    leading=12.2,
+    fontSize=8.1,
+    leading=11.6,
     color=MUTED,
     alignment=TA_JUSTIFY,
     spaceBefore=1,
@@ -341,8 +344,8 @@ detail_body = ParagraphStyle(
 bullet = ParagraphStyle(
     "bullet",
     parent=body,
-    fontSize=8.8,
-    leading=12.8,
+    fontSize=8.6,
+    leading=12.4,
     leftIndent=9,
     bulletIndent=0,
     spaceAfter=1.6,
@@ -366,7 +369,7 @@ def draw_tracked(c, x, y, text, font, size, tracking):
 class SectionHeading(Flowable):
     """Caramel eyebrow text over a hairline rule, matching the site's section labels."""
 
-    def __init__(self, text, width, space_before=11.5):
+    def __init__(self, text, width, space_before=9.5):
         Flowable.__init__(self)
         self.text = text
         self.width = width
@@ -495,9 +498,31 @@ def header_first(c, doc):
     c.setFillColor(CARAMEL)
     draw_tracked(c, SIDE, PAGE_H - 22.6 * mm, ROLE.upper(), "Body-Bold", 9.6, 0.9)
 
+    photo_d = 24 * mm
+    photo_cx = PAGE_W - SIDE - photo_d / 2 - 1
+    photo_cy = PAGE_H - band / 2
+    text_w = PAGE_W - 2 * SIDE - photo_d - 8 * mm
+    if os.path.exists(PHOTO):
+        c.saveState()
+        clip = c.beginPath()
+        clip.circle(photo_cx, photo_cy, photo_d / 2)
+        c.clipPath(clip, stroke=0, fill=0)
+        c.drawImage(
+            PHOTO,
+            photo_cx - photo_d / 2,
+            photo_cy - photo_d / 2,
+            width=photo_d,
+            height=photo_d,
+            mask=None,
+        )
+        c.restoreState()
+        c.setStrokeColor(CARAMEL)
+        c.setLineWidth(1.6)
+        c.circle(photo_cx, photo_cy, photo_d / 2 + 2, stroke=1, fill=0)
+
     c.setFillColor(HexColor("#C4C7CC"))
     size = 7.8
-    while size > 5.6 and pdfmetrics.stringWidth(CONTACT, "Body", size) > PAGE_W - 2 * SIDE:
+    while size > 5.2 and pdfmetrics.stringWidth(CONTACT, "Body", size) > text_w:
         size -= 0.15
     c.setFont("Body", size)
     c.drawString(SIDE, PAGE_H - 28.6 * mm, CONTACT)
@@ -632,36 +657,15 @@ def build(out_path):
         for p in job["points"]:
             story.append(Paragraph(p, bullet, bulletText="•"))
 
-    story.append(SectionHeading("Services", content_w))
-    for name, line in SERVICES:
-        story.append(
-            Paragraph(
-                "<b>" + name + "</b> — " + line,
-                bullet,
-                bulletText="•",
-            )
-        )
+    services = [
+        Paragraph("<b>" + name + "</b> — " + line, bullet, bulletText="•")
+        for name, line in SERVICES
+    ]
+    story.append(KeepTogether([SectionHeading("Services", content_w)] + services[:1]))
+    story.extend(services[1:])
 
-    story.append(SectionHeading("Projects", content_w))
-    for i, (title, meta, desc) in enumerate(PROJECTS):
-        block = entry(title, meta, [], content_w, desc=desc)
-        story.append(KeepTogether(block))
-        if i in HOW_IT_WORKS:
-            label, body_text = HOW_IT_WORKS[i]
-            story.append(
-                KeepTogether(
-                    [
-                        Spacer(1, 2),
-                        Paragraph("How it works — " + label, detail_label),
-                        Paragraph(body_text, detail_body),
-                    ]
-                )
-            )
-        if i != len(PROJECTS) - 1:
-            story.append(Spacer(1, 7.5))
-
-    story.append(SectionHeading("Education & Training", content_w))
-    for i, edu in enumerate(EDUCATION):
+    edu_blocks = []
+    for edu in EDUCATION:
         block = [Paragraph(edu["title"], entry_title)]
         edu_meta = Table(
             [[Paragraph(edu["org"], small), Paragraph(edu["meta"], entry_meta)]],
@@ -680,13 +684,39 @@ def build(out_path):
             )
         )
         block.append(edu_meta)
-        for p in edu["points"]:
-            block.append(Paragraph(p, bullet, bulletText="•"))
-        story.append(KeepTogether(block))
-        if i != len(EDUCATION) - 1:
-            story.append(Spacer(1, 6))
+        for point in edu["points"]:
+            block.append(Paragraph(point, bullet, bulletText="•"))
+        edu_blocks.append(block)
 
-    story.append(Spacer(1, 16))
+    story.append(
+        KeepTogether([SectionHeading("Education & Training", content_w)] + edu_blocks[0])
+    )
+    for block in edu_blocks[1:]:
+        story.append(Spacer(1, 6))
+        story.append(KeepTogether(block))
+
+    def project_parts(index, title, meta, desc):
+        """Entry + its explainer heading stay together; the explainer text may flow on."""
+        head = entry(title, meta, [], content_w, desc=desc)
+        detail = []
+        if index in HOW_IT_WORKS:
+            label, body_text = HOW_IT_WORKS[index]
+            head = head + [Spacer(1, 2), Paragraph("How it works — " + label, detail_label)]
+            detail = [Paragraph(body_text, detail_body)]
+        return head, detail
+
+    first_head, first_detail = project_parts(0, *PROJECTS[0])
+    story.append(
+        KeepTogether([SectionHeading("Projects", content_w)] + first_head + first_detail)
+    )
+
+    for index, (title, meta, desc) in enumerate(PROJECTS[1:], start=1):
+        head, detail = project_parts(index, title, meta, desc)
+        story.append(Spacer(1, 5.5))
+        story.append(KeepTogether(head))
+        story.extend(detail)
+
+    story.append(Spacer(1, 12))
     story.append(PortfolioCard(content_w))
 
     doc.build(story)
