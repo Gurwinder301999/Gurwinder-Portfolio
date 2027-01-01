@@ -92,13 +92,11 @@ a, button, .btn, .filter, .nav-toggle, .to-top, .mobile-dock__btn, .quotes__arro
 @media (max-width: 600px) {
   .portrait__ring::before { animation: spin 60s linear infinite !important; opacity: .32; }
   .portrait__ticks { animation: spin 120s linear infinite reverse !important; opacity: .16; }
-  .portrait__node { animation: orbit 38s linear infinite !important; }
-  .portrait__node::before { animation: node-pulse 3.6s ease-in-out infinite !important; }
   .portrait__dots { display: none; }
   .portrait__year { animation: m-pulse 3s ease-in-out infinite; }
 }
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
-  .portrait__ring::before, .portrait__ticks, .portrait__node, .portrait__node::before, .portrait__year { animation: none !important; }
+  .portrait__ring::before, .portrait__ticks, .portrait__year { animation: none !important; }
 }
 
 @media (max-width: 820px) {

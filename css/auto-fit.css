@@ -135,9 +135,7 @@ video {
 .marquee {
   display: none;
 }
-.portrait__node::before,
-.progress::after,
-.portrait__node {
+.progress::after {
   animation: none !important;
 }
 .eyebrow::before {
