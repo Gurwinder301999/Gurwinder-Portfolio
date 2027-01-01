@@ -130,6 +130,22 @@ body {
   color: var(--coco-caramel);
 }
 
+.project__badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--coco-bg);
+  background: var(--coco-caramel-light);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
 /* Portrait frame & glowing caramel pill tags */
 .portrait__frame {
   border: 2px solid var(--coco-caramel) !important;
