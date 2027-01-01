@@ -356,3 +356,61 @@ main > .section:last-of-type {
     scroll-behavior: auto !important;
   }
 }
+
+/* Footer: one balanced row, flat surface, no stray band under it */
+html {
+  background-color: var(--flat-grey);
+}
+
+.site-footer {
+  background-image: none !important;
+  background-color: var(--flat-grey) !important;
+  margin-top: 18px;
+  padding: 20px 0 22px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.footer-inner {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px 18px;
+  font-size: 11.5px;
+}
+
+.footer-inner > p:first-child {
+  white-space: nowrap;
+}
+
+.footer-meta {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.footer-top-link {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .footer-inner > p:first-child {
+    white-space: normal;
+  }
+
+  .footer-meta {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
