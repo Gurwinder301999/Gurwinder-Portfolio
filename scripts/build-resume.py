@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This website is made by Gurwinder Singh
 """Builds assets/Gurwinder-Singh-Resume.pdf from the content published on the portfolio site.
 
 Requires reportlab and (optionally) segno for the QR code:
