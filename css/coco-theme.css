@@ -257,6 +257,19 @@ body,
   .nav { background-color: var(--flat-grey) !important; }
 }
 
+/* Tight panel rhythm — no dead space between stacked sections */
+.section {
+  padding-block: clamp(10px, 1.1vw, 18px);
+}
+
+.hero + .section {
+  padding-top: clamp(22px, 2.6vw, 40px);
+}
+
+main > .section:last-of-type {
+  padding-bottom: clamp(22px, 2.6vw, 40px);
+}
+
 /* Project thumbnails: real photos, dark scrim keeps labels readable */
 .project__thumb {
   aspect-ratio: 4 / 3 !important;
