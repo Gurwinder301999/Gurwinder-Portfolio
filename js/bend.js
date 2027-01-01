@@ -1,7 +1,3 @@
-// This Website is made by GURWINDER SINGH.
-// Image bend effect: the photo inside [data-bend] curls as the mouse moves over it.
-// Drawn with a 2D canvas (image coordinates stay top-to-bottom, so the photo is
-// never flipped). The original <img> stays underneath and is the fallback.
 (() => {
   "use strict";
   const reduceMotion = typeof window.matchMedia === "function" &&
@@ -11,7 +7,7 @@
   const targets = Array.from(document.querySelectorAll("[data-bend]"));
   if (!targets.length) return;
 
-  const STRIP = 2; // device pixels per horizontal strip
+  const STRIP = 2;
 
   function setup(el) {
     const img = el.querySelector("img");
@@ -23,8 +19,6 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Pre-rendered, upright copy of the photo at the element's size with
-    // object-fit: cover and object-position: 50% 22% (same as the CSS).
     const base = document.createElement("canvas");
     const bctx = base.getContext("2d");
 
@@ -53,15 +47,12 @@
     function draw() {
       const W = state.W, H = state.H;
       ctx.clearRect(0, 0, W, H);
-      // Curl: each horizontal strip shifts sideways more the further it is from the
-      // middle, like a sheet bending around a vertical axis.
       const amount = cur.y * W * 0.35;
       for (let y = 0; y < H; y += STRIP) {
         const ny = (y + STRIP / 2) / H - 0.5;
         const shift = amount * (ny * ny) * 4;
         ctx.drawImage(base, 0, y, W, STRIP, shift, y, W, STRIP);
       }
-      // Fold shading: one side of the sheet catches light, the other drops into shade.
       const k = Math.min(1, Math.abs(cur.y) * 1.6) * cur.l;
       if (k > 0.001) {
         const g = ctx.createLinearGradient(0, 0, W, 0);
@@ -99,8 +90,6 @@
       }
     }
 
-    // The canvas is only created on the first mouse/pen hover, so touch layouts
-    // keep the plain <img> (and its mobile entrance animation) untouched.
     let activated = false;
     function activate() {
       if (activated) return;
@@ -136,6 +125,6 @@
   }
 
   targets.forEach((el) => {
-    try { setup(el); } catch (err) { /* keep the static image if anything fails */ }
+    try { setup(el); } catch (err) {  }
   });
 })();

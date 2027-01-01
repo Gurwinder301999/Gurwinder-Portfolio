@@ -50,7 +50,6 @@ if os.path.exists(REGULAR) and os.path.exists(BOLD):
     pdfmetrics.registerFont(TTFont("Body-Bold", BOLD))
     pdfmetrics.registerFontFamily("Body", normal="Body", bold="Body-Bold")
 else:
-    # DejaVu is missing: fall back to the built-in Helvetica pair so the build still runs.
     pdfmetrics.registerFontFamily("Body", normal="Helvetica", bold="Helvetica-Bold")
 
 NAME = "GURWINDER SINGH"
@@ -61,7 +60,6 @@ CONTACT = (
 )
 SITE = "gurwinder-portfolio.vercel.app"
 
-# Square head-and-shoulders crop of frames/frame_000000.jpg, committed alongside the PDF.
 PHOTO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "resume-portrait.jpg")
 
 SUMMARY = (
@@ -216,7 +214,6 @@ SERVICES = [
     ("Ticketing, SLAs & Documentation", "Asset records, maintenance schedules and remote support."),
 ]
 
-# Keyed by the position of the matching entry in PROJECTS.
 HOW_IT_WORKS = {
     2: (
         "VoIP call flow — SIP, RTP and the dial plan",
@@ -351,7 +348,6 @@ bullet = ParagraphStyle(
     spaceAfter=1.6,
 )
 
-
 def draw_tracked(c, x, y, text, font, size, tracking):
     """Draw text with letter spacing (Canvas.setCharSpace is not available on every build)."""
     t = c.beginText()
@@ -364,7 +360,6 @@ def draw_tracked(c, x, y, text, font, size, tracking):
     reset.setFont(font, size)
     reset.setCharSpace(0)
     c.drawText(reset)
-
 
 class SectionHeading(Flowable):
     """Caramel eyebrow text over a hairline rule, matching the site's section labels."""
@@ -389,7 +384,6 @@ class SectionHeading(Flowable):
         c.setLineWidth(0.6)
         c.line(0, 0.5, self.width, 0.5)
         c.restoreState()
-
 
 class PortfolioCard(Flowable):
     """Closing card: live portfolio link, contact links and a QR code."""
@@ -474,7 +468,6 @@ class PortfolioCard(Flowable):
 
         c.restoreState()
 
-
 def footer(c, doc):
     c.saveState()
     c.setFillColor(MUTED)
@@ -482,7 +475,6 @@ def footer(c, doc):
     c.drawString(SIDE, 12 * mm - 6, NAME.title() + "  ·  " + SITE)
     c.drawRightString(PAGE_W - SIDE, 12 * mm - 6, "Page %d" % doc.page)
     c.restoreState()
-
 
 def header_first(c, doc):
     band = 34 * mm
@@ -528,7 +520,6 @@ def header_first(c, doc):
     c.drawString(SIDE, PAGE_H - 28.6 * mm, CONTACT)
     c.restoreState()
 
-
 def header_rest(c, doc):
     c.saveState()
     c.setFillColor(CHARCOAL)
@@ -542,16 +533,13 @@ def header_rest(c, doc):
     c.drawRightString(PAGE_W - SIDE, PAGE_H - 8.4 * mm, SITE)
     c.restoreState()
 
-
 def on_first(c, doc):
     header_first(c, doc)
     footer(c, doc)
 
-
 def on_rest(c, doc):
     header_rest(c, doc)
     footer(c, doc)
-
 
 def entry(title, meta, points, width, desc=None):
     """Bold title on the left, caramel meta on the right, then optional bullets."""
@@ -577,7 +565,6 @@ def entry(title, meta, points, width, desc=None):
     for p in points:
         out.append(Paragraph(p, bullet, bulletText="•"))
     return out
-
 
 def build(out_path):
     content_w = PAGE_W - 2 * SIDE
@@ -721,7 +708,6 @@ def build(out_path):
 
     doc.build(story)
     return out_path
-
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

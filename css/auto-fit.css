@@ -1,9 +1,3 @@
-/* This Website is made by GURWINDER SINGH. */
-/*
- * Auto-fit layer: text sizes and gutters scale smoothly with the screen width
- * instead of jumping at fixed breakpoints. Loaded last so it refines the
- * existing rules. Minimums stay at the phone sizes and maximums at desktop sizes.
- */
 :root {
   --fit-gutter: clamp(16px, 4vw, 48px);
 }
@@ -42,16 +36,10 @@ video {
   height: auto;
 }
 
-/*
- * Design polish (design-engineering review, after Emil Kowalski's emil-design-eng guidance):
- * stronger ease-out, exact transition properties, UI timings under 300ms,
- * and press feedback on every pressable control.
- */
 :root {
-  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for UI */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Exact properties instead of "transition: all" */
 .social-link {
   transition: transform 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
@@ -68,7 +56,6 @@ video {
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-/* Buttons: faster, more specific transitions */
 .btn {
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
               transform 0.16s var(--ease), box-shadow 0.2s var(--ease),
@@ -78,7 +65,6 @@ video {
   transition: transform 0.2s var(--ease);
 }
 
-/* Press feedback: every pressable control responds to the finger or mouse */
 .btn:active,
 .filter:active,
 .social-link:active,
@@ -101,11 +87,6 @@ video {
   }
 }
 
-/*
- * Impeccable critique fixes:
- * solid (not gradient) headline colour, no side-stripe accent on stat cards,
- * and a 12px floor for contact notes.
- */
 .hero__title span {
   background: none;
   -webkit-background-clip: border-box;
@@ -124,10 +105,6 @@ video {
   font-size: clamp(12px, 0.2vw + 11.6px, 13px);
 }
 
-/*
- * Expansive layout (Taste skill direction: use space, let one subject dominate).
- * Desktop and tablet only; phones keep their own sizing.
- */
 .section {
   padding-block: clamp(56px, 9vw, 128px);
 }
@@ -147,11 +124,6 @@ video {
   }
 }
 
-/*
- * Final pass: quieter, more honest motion and decoration.
- * Ticker, pulsing status dots and progress shimmer were decorative loops.
- * Eyebrow diamond removed. The labels stay for screen readers and text.
- */
 .marquee {
   display: none;
 }
